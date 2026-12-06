@@ -1,0 +1,119 @@
+/* KrishiMitra Round 1 UI — Google Stitch Warm Peach & Heritage Deep Paddy Green (Light) + Pine-Obsidian #5eead4 (Dark) */
+
+:root {
+  --paddy-deep: #0b3d2e;
+  --paddy-rich: #033829;
+  --paddy-primary: #064e3b;
+  --stitch-canvas: #fbf0ea;
+  --stitch-surface: #fdf3ec;
+  --stitch-border: #edd9ce;
+  --stitch-accent: #e05d19;
+  --mint-primary: #5eead4;
+}
+
+@keyframes scanBeam {
+  0% {
+    top: 0%;
+    opacity: 0.9;
+  }
+  50% {
+    top: 92%;
+    opacity: 1;
+  }
+  100% {
+    top: 0%;
+    opacity: 0.9;
+  }
+}
+
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #5eead4, #99f6e4, #5eead4, transparent);
+  box-shadow: 0 0 14px 3px rgba(94, 234, 212, 0.8);
+  animation: scanBeam 1.3s ease-in-out infinite;
+}
+
+/* Google Stitch AI Lesion Detection Reticle Box */
+.reticle-box {
+  position: relative;
+  border: 1.5px dashed rgba(245, 158, 11, 0.85);
+  background: rgba(245, 158, 11, 0.08);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), inset 0 0 12px rgba(245, 158, 11, 0.16);
+}
+
+.reticle-box::before,
+.reticle-box::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: #fbbf24;
+  border-style: solid;
+}
+
+.reticle-box::before {
+  top: -2px;
+  left: -2px;
+  border-width: 2px 0 0 2px;
+}
+
+.reticle-box::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 2px 2px 0;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.28s ease-out forwards;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 108, 86, 0.3);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(94, 234, 212, 0.28);
+}
+
+/* Range slider accent — Deep paddy green in light, #5eead4 mint-teal in dark */
+input[type="range"] {
+  accent-color: #0b3d2e;
+}
+
+.dark input[type="range"] {
+  accent-color: #5eead4;
+}
+
+/* Hide scrollbar on horizontal nav */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
