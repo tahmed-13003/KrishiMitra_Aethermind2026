@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KrishiMitra (কৃষিমিত্র) — Multi-Role Smart Agro Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Bengali"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            paddy: {
+              950: '#02241b',
+              900: '#0b3d2e',
+              800: '#064e3b',
+              700: '#0a634b'
+            },
+            peach: {
+              50: '#fffaf7',
+              100: '#fbf0ea',
+              200: '#fae5d8',
+              300: '#edd8cd',
+              400: '#e2c5b6'
+            },
+            terracotta: {
+              500: '#ea6c1a',
+              600: '#d4550d'
+            },
+            loam: {
+              950: '#071311',
+              900: '#0c1d1a',
+              850: '#102521',
+              800: '#132b26',
+              700: '#1e3f38'
+            },
+            mint: {
+              300: '#5eead4',
+              200: '#99f6e4',
+              950: '#042f2e'
+            }
+          }
+        }
+      }
+    };
+    if (localStorage.getItem('km_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+</head>
+<body class="bg-peach-100 dark:bg-loam-950 text-stone-800 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-200">
+
+  <!-- TOP EMERGENCY ADVISORY BANNER -->
+  <div class="bg-[#fdeee3] dark:bg-loam-900 border-b border-peach-300 dark:border-loam-700 text-amber-950 dark:text-teal-100 text-[11px] px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 font-medium">
+    <div class="flex items-center gap-2 max-w-4xl">
+      <span class="inline-flex items-center justify-center p-1 bg-amber-600 dark:bg-amber-400 text-white dark:text-stone-950 rounded-full shrink-0">
+        <i data-lucide="alert-triangle" class="w-3 h-3"></i>
+      </span>
+      <p class="leading-snug">
+        <strong data-i18n="alertTitle" class="text-amber-950 dark:text-amber-300">উপজেলা সতর্কতা (UAO):</strong>
+        <span id="global-advisory-text" data-i18n="alertDefaultText">বোয়েরা ও চর নিলক্ষীয়া ইউনিয়নে ফসলের ব্লাস্ট ও পুকুর অক্সিজেন সতর্কতা জারি রয়েছে। (আঞ্চলিক DAE ব্রডকাস্ট)</span>
+      </p>
+    </div>
+    <div class="flex items-center gap-2.5 ml-auto">
+      <span class="flex items-center gap-1 font-bold text-paddy-900 dark:text-mint-300">
+        <i data-lucide="phone-call" class="w-3 h-3"></i>
+        <span data-i18n="helpline">জরুরি হেল্পলাইন: ১৬১২৩</span>
+      </span>
+      <button onclick="openJudgeModal()" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-paddy-900 dark:bg-mint-300/15 text-white dark:text-mint-300 border border-paddy-800 dark:border-mint-300/40 text-[10px] font-bold hover:opacity-90 transition">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dark:bg-mint-300 animate-pulse"></span>
+        <span data-i18n="judgeSpecBtn">জাজ ও টেক স্পেক</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="bg-white/95 dark:bg-loam-900/95 backdrop-blur-md border-b border-peach-300 dark:border-loam-700 sticky top-0 z-30 shadow-sm transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-paddy-950 to-paddy-700 dark:from-mint-300 dark:to-teal-400 flex items-center justify-center text-white dark:text-mint-950 shadow-md shrink-0">
+          <i data-lucide="sprout" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-paddy-950 dark:text-white truncate">
+              KrishiMitra <span class="text-paddy-800 dark:text-mint-300 font-bold">(কৃষিমিত্র)</span>
+            </h1>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-peach-200 dark:bg-mint-300/15 text-amber-900 dark:text-mint-300 border border-peach-300 dark:border-mint-300/35">
+              SDG 2.3 &amp; 2.4
+            </span>
+            <span id="header-role-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-950/10 dark:bg-loam-800 text-paddy-900 dark:text-mint-200 border border-paddy-800/20 dark:border-mint-300/40"></span>
+          </div>
+          <p class="text-[11px] text-stone-500 dark:text-slate-400 font-medium truncate" data-i18n="brandSub">স্মার্ট এগ্রি-অ্যাকুয়াকালচার সহচর • বাংলাদেশ</p>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden xl:flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 bg-peach-100 dark:bg-loam-800 rounded-xl text-stone-700 dark:text-slate-200 border border-peach-300 dark:border-loam-700">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta-600 dark:text-mint-300"></i>
+          <span data-i18n="locationLabel">ময়মনসিংহ (Mymensingh)</span>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 bg-[#fff2de] dark:bg-loam-800 text-amber-900 dark:text-amber-200 rounded-xl border border-amber-200/80 dark:border-loam-700">
+          <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-300"></i>
+          <span data-i18n="weatherBadge">৩১°C | বৃষ্টি ৪০%</span>
+        </div>
+
+        <!-- Language Switcher -->
+        <button id="lang-toggle" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-xl border border-peach-300 dark:border-mint-300/40 bg-peach-50 dark:bg-loam-800 hover:bg-peach-200 dark:hover:bg-loam-700 text-paddy-950 dark:text-mint-300 text-xs font-extrabold flex items-center gap-1 transition">
+          <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+          <span data-i18n="langToggleLabel">EN</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" class="p-2 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800 hover:bg-peach-200 dark:hover:bg-loam-700 text-stone-700 dark:text-mint-300 transition">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+
+        <!-- Active User & Logout/Switch -->
+        <div id="header-user-area" class="hidden items-center gap-2 pl-2 border-l border-peach-300 dark:border-loam-700">
+          <div class="relative shrink-0">
+            <img id="header-avatar-img" src="assets/farmer-portrait.jpg" alt="Profile" class="w-8 h-8 rounded-full object-cover border border-paddy-800 dark:border-mint-300/50 hidden">
+            <div id="header-avatar" class="w-8 h-8 rounded-full bg-paddy-900 dark:bg-mint-300/20 border border-paddy-800 dark:border-mint-300/50 text-white dark:text-mint-300 flex items-center justify-center font-bold text-xs">রউ</div>
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <div id="header-user-name" class="text-xs font-bold text-stone-800 dark:text-slate-100">মোঃ রহিম উদ্দিন</div>
+            <div id="header-user-id" class="text-[10px] text-stone-500 dark:text-slate-400">KM-৭৮২৩</div>
+          </div>
+          <button id="btn-switch-role" onclick="logoutToAuth()" class="px-2.5 py-1.5 rounded-xl bg-peach-100 dark:bg-loam-800 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-stone-700 dark:text-slate-200 hover:text-rose-700 dark:hover:text-rose-300 text-[11px] font-bold flex items-center gap-1 border border-peach-300 dark:border-loam-700 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline" data-i18n="switchRoleBtn">লগআউট</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROLE-SPECIFIC SUB-NAVIGATION BAR -->
+    <div id="role-nav-bar" class="hidden bg-white dark:bg-loam-950/80 border-t border-peach-200 dark:border-loam-700 px-4 sm:px-6 lg:px-8">
+      <!-- Farmer Tabs (Desktop) -->
+      <div class="hidden md:block">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 py-2">
+          <div id="nav-farmer" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold">
+            <button onclick="switchFarmerTab('dashboard')" id="btn-dashboard" class="ftab-btn px-3.5 py-2 rounded-xl bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950 shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i><span data-i18n="tabDashboard">সার্বিক ড্যাশবোর্ড</span>
+            </button>
+            <button onclick="switchFarmerTab('crop')" id="btn-crop" class="ftab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="scan" class="w-3.5 h-3.5"></i><span data-i18n="tabCrop">ফসলডাক্তার AI</span>
+            </button>
+            <button onclick="switchFarmerTab('soil')" id="btn-soil" class="ftab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i><span data-i18n="tabSoil">মাটিপরীক্ষা</span>
+            </button>
+            <button onclick="switchFarmerTab('pond')" id="btn-pond" class="ftab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="waves" class="w-3.5 h-3.5"></i><span data-i18n="tabPond">মাছেরঢেকি (পুকুর)</span>
+            </button>
+            <button onclick="switchFarmerTab('market')" id="btn-market" class="ftab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="store" class="w-3.5 h-3.5"></i><span data-i18n="tabMarket">হাটদর ও বাজার</span>
+            </button>
+            <button onclick="switchFarmerTab('bot')" id="btn-bot" class="ftab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="bot" class="w-3.5 h-3.5"></i><span data-i18n="tabBot">কৃষিবট AI</span>
+            </button>
+          </div>
+          <span class="hidden lg:inline-flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-mint-300 font-semibold shrink-0">
+            <i data-lucide="wifi" class="w-3.5 h-3.5 text-paddy-800 dark:text-mint-300"></i>
+            <span data-i18n="syncPill">অফলাইন-রেডি সিঙ্ক সক্রিয়</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Agri-Entrepreneur Tabs -->
+      <div id="nav-biz" class="hidden max-w-7xl mx-auto flex flex-wrap items-center gap-1.5 py-2 text-xs font-bold">
+        <button onclick="switchBizTab('overview')" id="bizbtn-overview" class="btab-btn px-3.5 py-2 rounded-xl bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950 shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i><span data-i18n="bizTabOverview">ব্যবসায়িক সারসংক্ষেপ</span>
+        </button>
+        <button onclick="switchBizTab('fleet')" id="bizbtn-fleet" class="btab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="waves" class="w-3.5 h-3.5"></i><span data-i18n="bizTabFleet">হ্যাচারি IoT (৬ পুকুর)</span>
+        </button>
+        <button onclick="switchBizTab('procurement')" id="bizbtn-procurement" class="btab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="truck" class="w-3.5 h-3.5"></i><span data-i18n="bizTabProcurement">পাইকারি সংগ্রহ</span>
+        </button>
+        <button onclick="switchBizTab('contracts')" id="bizbtn-contracts" class="btab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="package-check" class="w-3.5 h-3.5"></i><span data-i18n="bizTabContracts">চুক্তিবদ্ধ সরবরাহ</span>
+        </button>
+      </div>
+
+      <!-- Agri Officer Tabs -->
+      <div id="nav-officer" class="hidden max-w-7xl mx-auto flex flex-wrap items-center gap-1.5 py-2 text-xs font-bold">
+        <button onclick="switchOfficerTab('overview')" id="offbtn-overview" class="otab-btn px-3.5 py-2 rounded-xl bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950 shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="map" class="w-3.5 h-3.5"></i><span data-i18n="offTabOverview">এলাকার চিত্র ও হিটম্যাপ</span>
+        </button>
+        <button onclick="switchOfficerTab('farmers')" id="offbtn-farmers" class="otab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i><span data-i18n="offTabFarmers">কৃষক তালিকা ও একক কেস</span>
+        </button>
+        <button onclick="switchOfficerTab('broadcast')" id="offbtn-broadcast" class="otab-btn px-3.5 py-2 rounded-xl text-stone-700 dark:text-slate-300 hover:bg-peach-100 dark:hover:bg-loam-800 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="megaphone" class="w-3.5 h-3.5"></i><span data-i18n="offTabBroadcast">সতর্কবার্তা পাঠান</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 0. MULTI-ROLE AUTH SCREEN (Stitch Template) ==================== -->
+  <section id="auth-screen" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full animate-fade-up">
+    <div class="bg-white dark:bg-loam-900 rounded-2xl border border-peach-300 dark:border-loam-700 p-6 sm:p-7 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-6">
+      <div class="flex items-start sm:items-center gap-4">
+        <img src="assets/farmer-portrait.jpg" alt="Farmer" class="w-16 h-16 rounded-2xl object-cover border-2 border-paddy-800 dark:border-mint-300/60 shrink-0 shadow-sm">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-peach-100 dark:bg-mint-300/15 text-amber-900 dark:text-mint-300 border border-peach-300 dark:border-mint-300/30 mb-1.5">
+            Aethermind 2026 • Category 1: Agritech
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-paddy-950 dark:text-white" data-i18n="authHeroTitle">KrishiMitra (কৃষিমিত্র) পোর্টালে স্বাগতম</h2>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-slate-300 mt-1 max-w-2xl leading-relaxed" data-i18n="authHeroSub">
+            একটি সমন্বিত প্ল্যাটফর্মে কৃষক, কৃষি উদ্যোক্তা এবং উপজেলা কৃষি কর্মকর্তা — আপনার ভূমিকা বেছে নিয়ে লগইন করুন।
+          </p>
+        </div>
+      </div>
+      <div class="px-4 py-2.5 rounded-xl bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold shrink-0">
+        SDG 2.3 • 2.4 • BN / EN
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-600 dark:text-mint-300" data-i18n="authStep1">১. আপনার ভূমিকা নির্বাচন করুন:</h3>
+
+      <!-- 3 Role Cards matching Stitch Warm Editorial Style -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div id="role-card-farmer" onclick="selectLoginRole('farmer')" class="role-card cursor-pointer bg-white dark:bg-loam-900 p-5 rounded-2xl border-2 border-paddy-900 dark:border-mint-300 shadow-sm flex flex-col justify-between gap-4 transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-11 h-11 rounded-xl bg-[#e9f7f0] dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300 flex items-center justify-center"><i data-lucide="sprout" class="w-5 h-5"></i></span>
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950">01</span>
+            </div>
+            <h4 class="text-base font-black text-paddy-950 dark:text-white" data-i18n="roleFarmerTitle">সাধারণ কৃষক</h4>
+            <p class="text-xs text-stone-600 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="roleFarmerDesc">ফসলের রোগ স্ক্যান, মাটি ও সার পরিকল্পনা, পুকুর ঝুঁকি সতর্কতা এবং সরাসরি বিক্রি।</p>
+          </div>
+          <button type="button" onclick="event.stopPropagation(); quickDemoLogin('farmer')" class="w-full py-2.5 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="authQuickDemoBtn">⚡ ১-ক্লিক ডেমো প্রবেশ</button>
+        </div>
+
+        <div id="role-card-biz" onclick="selectLoginRole('biz')" class="role-card cursor-pointer bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 hover:border-paddy-800 dark:hover:border-mint-300/60 shadow-sm flex flex-col justify-between gap-4 transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-11 h-11 rounded-xl bg-[#fff2e2] dark:bg-loam-800 text-amber-800 dark:text-mint-300 flex items-center justify-center"><i data-lucide="briefcase" class="w-5 h-5"></i></span>
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-peach-200 dark:bg-loam-800 text-stone-700 dark:text-slate-300">02</span>
+            </div>
+            <h4 class="text-base font-black text-paddy-950 dark:text-white" data-i18n="roleBizTitle">বাণিজ্যিক কৃষি উদ্যোক্তা</h4>
+            <p class="text-xs text-stone-600 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="roleBizDesc">বাণিজ্যিক হ্যাচারি IoT ফ্লিট, খামার উৎপাদন ও কৃষকদের কাছ থেকে সরাসরি পাইকারি ক্রয়।</p>
+          </div>
+          <button type="button" onclick="event.stopPropagation(); quickDemoLogin('biz')" class="w-full py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 dark:bg-loam-800 dark:hover:bg-mint-300 text-white dark:text-mint-300 dark:hover:text-mint-950 text-xs font-extrabold transition" data-i18n="authQuickDemoBtn">⚡ ১-ক্লিক ডেমো প্রবেশ</button>
+        </div>
+
+        <div id="role-card-officer" onclick="selectLoginRole('officer')" class="role-card cursor-pointer bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 hover:border-paddy-800 dark:hover:border-mint-300/60 shadow-sm flex flex-col justify-between gap-4 transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-11 h-11 rounded-xl bg-[#eef6fb] dark:bg-loam-800 text-cyan-800 dark:text-mint-300 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-peach-200 dark:bg-loam-800 text-stone-700 dark:text-slate-300">03</span>
+            </div>
+            <h4 class="text-base font-black text-paddy-950 dark:text-white" data-i18n="roleOfficerTitle">কৃষি কর্মকর্তা (UAO/SAAO)</h4>
+            <p class="text-xs text-stone-600 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="roleOfficerDesc">এলাকার সকল ও একক কৃষকের কেস পর্যালোচনা, রোগের হিটম্যাপ এবং জরুরি সতর্কবার্তা প্রেরণ।</p>
+          </div>
+          <button type="button" onclick="event.stopPropagation(); quickDemoLogin('officer')" class="w-full py-2.5 rounded-xl bg-stone-800 hover:bg-paddy-900 dark:bg-loam-800 dark:hover:bg-mint-300 text-white dark:text-mint-300 dark:hover:text-mint-950 text-xs font-extrabold transition" data-i18n="authQuickDemoBtn">⚡ ১-ক্লিক ডেমো প্রবেশ</button>
+        </div>
+      </div>
+
+      <!-- Simulated Credential Form -->
+      <form onsubmit="handleAuthSubmit(event)" class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 dark:text-slate-300 mb-1.5" data-i18n="authPhoneLabel">মোবাইল নম্বর / কর্মকর্তা আইডি</label>
+          <input id="auth-credential" type="text" value="01712-345678" required class="w-full text-xs font-mono p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800 text-stone-800 dark:text-slate-100">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 dark:text-slate-300 mb-1.5" data-i18n="authPinLabel">পিন / পাসওয়ার্ড (মকআপ)</label>
+          <input id="auth-pin" type="password" value="1234" required class="w-full text-xs font-mono p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800 text-stone-800 dark:text-slate-100">
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="authLoginBtn">প্রবেশ করুন (সিমুলেটেড লগইন)</button>
+      </form>
+      <p class="text-[11px] text-stone-500 dark:text-slate-400 text-center" data-i18n="authMockNote">Round 1 স্ট্যাটিক প্রোটোটাইপ: এখানে কোনো আসল পাসওয়ার্ড, সার্ভার বা ডেটাবেস সংযুক্ত নেই।</p>
+    </div>
+  </section>
+
+  <!-- ==================== AUTHENTICATED APP SHELL ==================== -->
+  <main id="app-shell" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-8 flex-1 w-full">
+
+    <!-- ==================== PORTAL 1: FARMER ==================== -->
+    <div id="portal-farmer" class="hidden space-y-6">
+
+      <!-- 1. OVERVIEW DASHBOARD (Matches Stitch Image 1) -->
+      <section id="tab-dashboard" class="ftab-content space-y-6 animate-fade-up">
+
+        <!-- Hero Greeting Card + Weather Widget -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 bg-white dark:bg-loam-900 rounded-2xl border border-peach-300 dark:border-loam-700 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="relative shrink-0">
+                <img src="assets/farmer-portrait.jpg" alt="Md. Rahim Uddin" class="w-16 h-16 rounded-2xl object-cover border-2 border-paddy-800 dark:border-mint-300/60 shadow-sm">
+                <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950 text-[9px] font-extrabold whitespace-nowrap shadow">● সক্রিয়</span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-lg sm:text-xl font-black text-paddy-950 dark:text-white tracking-tight" data-i18n="greeting">সালাম ও শুভসকাল, রহিম ভাই!</h2>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#e8f6ee] dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300 border border-emerald-200 dark:border-mint-300/30" data-i18n="badgeFarmer">সক্রিয় কৃষক (DAE নিবন্ধিত)</span>
+                </div>
+                <p class="text-xs text-stone-500 dark:text-slate-400 mt-1" data-i18n="farmMeta">ময়মনসিংহ সদর উপজেলা • খামার কোড: #BD-MYM-৭৮২৩ • ২.৫ একর জমি + ১টি পুকুর</p>
+                <div class="flex flex-wrap gap-2 mt-3 text-[11px] font-bold">
+                  <span class="px-2.5 py-1 rounded-lg bg-[#e9f7f0] dark:bg-loam-800 text-paddy-900 dark:text-mint-300 border border-emerald-200/70 dark:border-loam-700" data-i18n="chipRice">🌾 বোরো ধান: ২৮ শতক</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#eef6fb] dark:bg-loam-800 text-cyan-900 dark:text-teal-200 border border-cyan-200/70 dark:border-loam-700" data-i18n="chipFish">🐟 রুই ও তেলাপিয়া: ১.২ একর</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#fff2e2] dark:bg-loam-800 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-loam-700" data-i18n="chipSavings">🎯 লক্ষ্য সাশ্রয়: ৳৪,২০০/মৌসুম</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warm Amber Weather Box -->
+          <div class="lg:col-span-4 bg-[#fff3e6] dark:bg-loam-900 border border-amber-200/90 dark:border-loam-700 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex justify-between items-center text-xs font-extrabold text-amber-950 dark:text-amber-300">
+                <span data-i18n="weatherTitle">⛅ আজকের তাৎক্ষণিক কৃষি আবহাওয়া</span>
+                <span class="font-mono px-2 py-0.5 rounded-lg bg-white/80 dark:bg-loam-800 text-amber-900 dark:text-amber-200 border border-amber-200/80 dark:border-loam-700" data-i18n="weatherTemp">৩১°C | ৮২%</span>
+              </div>
+              <p class="text-xs text-stone-700 dark:text-slate-300 mt-3 leading-relaxed">
+                <span data-i18n="weatherAdvice">বিকেলে বজ্রসহ হালকা বৃষ্টির সম্ভাবনা রয়েছে।</span>
+                <strong class="text-rose-700 dark:text-rose-400" data-i18n="weatherWarn">খোলা জমিতে ইউরিয়া বা স্প্রে ছিটানো থেকে বিরত থাকুন।</strong>
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-amber-200/70 dark:border-loam-700 text-[11px] font-bold text-amber-900 dark:text-mint-300 flex items-center justify-between">
+              <span data-i18n="weatherTomorrow">আগামীকাল: রৌদ্রোজ্জ্বল (৩৩°C)</span>
+              <span>DAE • DMD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Card Quick AI Actions & Service Hub -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-black text-paddy-950 dark:text-white">
+              <span data-i18n="qaHeader">⚡ দ্রুত এআই অ্যাকশন ও সেবা কেন্দ্র</span>
+              <span class="text-xs font-normal text-stone-500 dark:text-slate-400 ml-1" data-i18n="qaHeaderSub">(অফলাইন-প্রস্তুত মডিউল ও টেলিমেট্রি)</span>
+            </div>
+            <span class="text-[11px] font-bold text-paddy-900 dark:text-mint-300" data-i18n="qaAllActive">● সকল প্রোটোটাইপ মডিউল সক্রিয়</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <!-- Card 1 -->
+            <button onclick="switchFarmerTab('crop')" class="text-left bg-white dark:bg-loam-900 p-3.5 rounded-2xl border border-peach-300 dark:border-loam-700 hover:border-paddy-800 dark:hover:border-mint-300 shadow-sm transition flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-9 h-9 rounded-xl bg-paddy-900 dark:bg-mint-300/15 text-white dark:text-mint-300 flex items-center justify-center"><i data-lucide="scan-line" class="w-4 h-4"></i></span>
+                <span class="text-[9px] font-bold px-2 py-0.5 rounded-md bg-[#e9f7f0] dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300" data-i18n="qa1Badge">সকল ফসল CNN</span>
+              </div>
+              <div>
+                <div class="text-xs font-black text-stone-900 dark:text-white" data-i18n="qa1Title">ফসলডাক্তার AI</div>
+                <div class="text-[10px] text-stone-500 dark:text-slate-400 mt-0.5 leading-snug" data-i18n="qa1Desc">যেকোনো ফসলের পাতা স্ক্যান করে রোগ ও প্রতিকার জানুন</div>
+              </div>
+            </button>
+            <!-- Card 2 -->
+            <button onclick="switchFarmerTab('soil')" class="text-left bg-white dark:bg-loam-900 p-3.5 rounded-2xl border border-peach-300 dark:border-loam-700 hover:border-paddy-800 dark:hover:border-mint-300 shadow-sm transition flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-9 h-9 rounded-xl bg-peach-200 dark:bg-loam-800 text-terracotta-600 dark:text-mint-300 flex items-center justify-center"><i data-lucide="flask-conical" class="w-4 h-4"></i></span>
+                <span class="text-[9px] font-bold px-2 py-0.5 rounded-md bg-peach-100 dark:bg-loam-800 text-amber-900 dark:text-amber-300" data-i18n="qa2Badge">NPK ব্যালেন্স</span>
+              </div>
+              <div>
+                <div class="text-xs font-black text-stone-900 dark:text-white" data-i18n="qa2Title">মাটি পরীক্ষা</div>
+                <div class="text-[10px] text-stone-500 dark:text-slate-400 mt-0.5 leading-snug" data-i18n="qa2Desc">জৈব কার্বন, পিএইচ ও সারের সমন্বয়</div>
+              </div>
+            </button>
+            <!-- Card 3 -->
+            <button onclick="switchFarmerTab('pond')" class="text-left bg-white dark:bg-loam-900 p-3.5 rounded-2xl border border-peach-300 dark:border-loam-700 hover:border-paddy-800 dark:hover:border-mint-300 shadow-sm transition flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-9 h-9 rounded-xl bg-[#102d42] dark:bg-loam-800 text-white dark:text-mint-300 flex items-center justify-center"><i data-lucide="waves" class="w-4 h-4"></i></span>
+                <span class="text-[9px] font-bold px-2 py-0.5 rounded-md bg-[#eef6fb] dark:bg-mint-300/15 text-cyan-800 dark:text-mint-300" data-i18n="qa3Badge">স্ট্রিপ ও ঝুঁকি</span>
+              </div>
+              <div>
+                <div class="text-xs font-black text-stone-900 dark:text-white" data-i18n="qa3Title">পুকুর পর্যবেক্ষণ</div>
+                <div class="text-[10px] text-stone-500 dark:text-slate-400 mt-0.5 leading-snug" data-i18n="qa3Desc">অক্সিজেন ও অ্যামোনিয়া মাত্রা নিরীক্ষা</div>
+              </div>
+            </button>
+            <!-- Card 4 -->
+            <button onclick="switchFarmerTab('market')" class="text-left bg-white dark:bg-loam-900 p-3.5 rounded-2xl border border-peach-300 dark:border-loam-700 hover:border-paddy-800 dark:hover:border-mint-300 shadow-sm transition flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-9 h-9 rounded-xl bg-peach-200 dark:bg-loam-800 text-amber-800 dark:text-mint-300 flex items-center justify-center"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+                <span class="text-[9px] font-bold px-2 py-0.5 rounded-md bg-[#fff2e2] dark:bg-loam-800 text-amber-900 dark:text-amber-300" data-i18n="qa4Badge">দাম আপডেট</span>
+              </div>
+              <div>
+                <div class="text-xs font-black text-stone-900 dark:text-white" data-i18n="qa4Title">লাইভ হাটদর</div>
+                <div class="text-[10px] text-stone-500 dark:text-slate-400 mt-0.5 leading-snug" data-i18n="qa4Desc">ধান, পাট ও মাছের স্থানীয় পাইকারি দর</div>
+              </div>
+            </button>
+            <!-- Card 5 -->
+            <button onclick="switchFarmerTab('market')" class="text-left bg-white dark:bg-loam-900 p-3.5 rounded-2xl border border-peach-300 dark:border-loam-700 hover:border-paddy-800 dark:hover:border-mint-300 shadow-sm transition flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-9 h-9 rounded-xl bg-peach-200 dark:bg-loam-800 text-terracotta-600 dark:text-mint-300 flex items-center justify-center"><i data-lucide="store" class="w-4 h-4"></i></span>
+                <span class="text-[9px] font-bold px-2 py-0.5 rounded-md bg-[#e9f7f0] dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300" data-i18n="qa5Badge">সরাসরি বিক্রি</span>
+              </div>
+              <div>
+                <div class="text-xs font-black text-stone-900 dark:text-white" data-i18n="qa5Title">কৃষিবাজার লিস্টিং</div>
+                <div class="text-[10px] text-stone-500 dark:text-slate-400 mt-0.5 leading-snug" data-i18n="qa5Desc">মধ্যস্বত্বভোগী ছাড়া বড় ক্রেতার সাথে বিক্রয়</div>
+              </div>
+            </button>
+            <!-- Card 6 Highlighted Deep Green Hero Card -->
+            <button onclick="switchFarmerTab('bot')" class="text-left bg-paddy-900 dark:bg-mint-300 p-3.5 rounded-2xl border border-paddy-950 dark:border-mint-300 shadow-md hover:opacity-95 transition flex flex-col justify-between gap-3 text-white dark:text-mint-950">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-9 h-9 rounded-xl bg-white/15 dark:bg-mint-950/15 flex items-center justify-center"><i data-lucide="mic" class="w-4 h-4"></i></span>
+                <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-md bg-terracotta-500 dark:bg-mint-950 text-white dark:text-mint-300" data-i18n="qa6Badge">ভয়েস চ্যাট</span>
+              </div>
+              <div>
+                <div class="text-xs font-black" data-i18n="qa6Title">কৃষিবট AI</div>
+                <div class="text-[10px] opacity-85 mt-0.5 leading-snug" data-i18n="qa6Desc">মুখে বাংলায় প্রশ্ন করুন ও সমাধান পান</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Operations 3-Column Telemetry -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-paddy-950 dark:text-white" data-i18n="telemetryHeading">🧭 সরাসরি খামার পর্যবেক্ষণ (Farm Telemetry Overview)</h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Telemetry Col 1: Crop Health Card -->
+            <div class="bg-white dark:bg-loam-900 rounded-2xl border border-peach-300 dark:border-loam-700 p-5 flex flex-col justify-between space-y-4 shadow-sm">
+              <div class="space-y-3">
+                <div class="flex justify-between items-center gap-2 border-b border-peach-200 dark:border-loam-700 pb-2.5">
+                  <h4 class="text-sm font-black" data-i18n="dashCropTitle">🌿 সর্বশেষ ফসল রোগ বিশ্লেষণ</h4>
+                  <span id="dash-crop-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300" data-i18n="dashCropBadge">ব্লাস্ট শনাক্ত (৯৪%)</span>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden bg-stone-950 aspect-[16/9]">
+                  <img id="dash-crop-img" src="assets/rice-blast.jpg" alt="Latest Crop Scan" class="w-full h-full object-cover opacity-90">
+                  <div class="absolute top-2.5 left-2.5 bg-black/75 text-white text-[9px] font-bold px-2 py-0.5 rounded-md border border-white/15">All-Crop CNN Target</div>
+                  <div id="dash-crop-sev-tag" class="absolute top-2.5 right-2.5 bg-paddy-900/90 text-white text-[9px] font-bold px-2 py-0.5 rounded-md">তীব্রতা: মাঝারি</div>
+                  <div class="reticle-box absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-12 rounded flex items-center justify-center">
+                    <span id="dash-crop-lesion" class="text-[9px] font-bold text-amber-200 bg-black/60 px-1.5 rounded">ব্লাস্ট স্পট • ৪২%</span>
+                  </div>
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-2.5 flex items-end justify-between text-white">
+                    <span id="dash-crop-disease" class="text-xs font-bold" data-i18n="dashCropDisease">ধানের পাতা ব্লাস্ট (Rice Blast)</span>
+                    <span id="dash-crop-conf" class="text-xs font-black text-emerald-300">৯৪.৭%</span>
+                  </div>
+                </div>
+
+                <!-- severity bar -->
+                <div class="space-y-1">
+                  <div class="h-2 rounded-full bg-peach-100 dark:bg-loam-800 overflow-hidden">
+                    <div id="dash-crop-sev-bar" class="h-full bg-amber-500 transition-all duration-500 rounded-full" style="width: 45%"></div>
+                  </div>
+                  <div class="flex justify-between text-[9px] font-semibold text-stone-400">
+                    <span>স্বাভাবিক</span><span>সতর্কতা</span><span>উচ্চ ঝুঁকি</span><span>মারাত্মক</span>
+                  </div>
+                </div>
+
+                <p id="dash-crop-cure" class="text-xs text-stone-700 dark:text-slate-200 bg-peach-50 dark:bg-loam-800 p-3 rounded-xl border border-peach-200 dark:border-loam-700 leading-relaxed" data-i18n="dashCropCure">প্রতিকার: বৃষ্টি কমলে ট্রাইসাইক্লাজোল ৭৫ ডব্লিউপি (১ গ্রাম/লিটার) স্প্রে করুন।</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="switchFarmerTab('crop')" class="flex-1 py-2.5 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="dashCropBtn">বিস্তারিত স্ক্যান ও প্রতিকার →</button>
+                <button onclick="escalateCropToOfficer()" class="px-3 py-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800 hover:bg-peach-200 text-xs font-bold transition" title="Send to Agri Officer"><i data-lucide="share-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+
+            <!-- Telemetry Col 2: Pond 1 Rich Monitor -->
+            <div class="bg-white dark:bg-loam-900 rounded-2xl border border-peach-300 dark:border-loam-700 p-5 flex flex-col justify-between space-y-4 shadow-sm">
+              <div class="space-y-3">
+                <div class="flex justify-between items-center gap-2 border-b border-peach-200 dark:border-loam-700 pb-2.5">
+                  <h4 class="text-sm font-black" data-i18n="dashPondTitle">🐟 পুকুর ১: মাছেরঢেকি মনিটর</h4>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#eef6fb] dark:bg-mint-300/15 text-cyan-900 dark:text-mint-300" data-i18n="dashPondBadge">● জিরো-হার্ডওয়্যার মোড</span>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden bg-stone-900 aspect-[16/9]">
+                  <img src="assets/pond-aerators.jpg" alt="Pond Aerators" class="w-full h-full object-cover">
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2.5 flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold text-white">● স্মার্ট পূর্বাভাস ও স্ট্রিপ</span>
+                    <button onclick="switchFarmerTab('pond')" class="px-2.5 py-1 rounded-lg bg-white/90 text-stone-900 text-[10px] font-bold hover:bg-white transition" data-i18n="dashPondManualBtn">ম্যানুয়াল নিয়ন্ত্রণ</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-[#eef6fb] dark:bg-loam-800 border border-sky-200/70 dark:border-loam-700">
+                    <div class="text-[10px] text-cyan-800 dark:text-mint-300 font-bold" data-i18n="pondDoLabel">অক্সিজেন (DO)</div>
+                    <strong id="dash-do-val" class="text-sm font-black text-stone-900 dark:text-white">5.8 mg/L</strong>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[#e9f7f0] dark:bg-loam-800 border border-emerald-200/70 dark:border-loam-700">
+                    <div class="text-[10px] text-paddy-900 dark:text-mint-300 font-bold">pH মাত্রা</div>
+                    <strong id="dash-ph-val" class="text-sm font-black text-stone-900 dark:text-white">7.6</strong>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-300/70 dark:border-loam-700">
+                    <div class="text-[10px] text-amber-900 dark:text-amber-300 font-bold">NH3</div>
+                    <strong id="dash-nh3-val" class="text-sm font-black text-stone-900 dark:text-white">0.02 ppm</strong>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-loam-800 border border-stone-200 dark:border-loam-700">
+                    <div class="text-[10px] text-stone-600 dark:text-slate-300 font-bold" data-i18n="pondTempLabel">তাপমাত্রা</div>
+                    <strong id="dash-temp-val" class="text-sm font-black text-stone-900 dark:text-white">28.4°C</strong>
+                  </div>
+                </div>
+
+                <!-- Mini Embedded 24h DO Trend Curve -->
+                <div class="p-2.5 rounded-xl bg-peach-50/70 dark:bg-loam-800/70 border border-peach-200 dark:border-loam-700">
+                  <div class="flex justify-between items-center text-[10px] font-bold mb-1">
+                    <span class="text-stone-600 dark:text-slate-300">২৪-ঘণ্টা অক্সিজেন পূর্বাভাস</span>
+                    <span class="text-rose-700 dark:text-amber-300">রাত ৩:০০ ঝুঁকি</span>
+                  </div>
+                  <div id="dash-pond-mini-svg" class="h-14 w-full"></div>
+                </div>
+              </div>
+              <button onclick="switchFarmerTab('pond')" class="w-full py-2.5 rounded-xl bg-[#102d42] hover:bg-[#173e59] dark:bg-loam-800 dark:hover:bg-loam-700 text-white dark:text-mint-300 border border-transparent dark:border-mint-300/40 text-xs font-extrabold transition" data-i18n="dashPondBtn">পুকুর ড্যাশবোর্ড →</button>
+            </div>
+
+            <!-- Telemetry Col 3: Soil Analysis & NPK -->
+            <div class="bg-white dark:bg-loam-900 rounded-2xl border border-peach-300 dark:border-loam-700 p-5 flex flex-col justify-between space-y-4 shadow-sm">
+              <div class="space-y-3">
+                <div class="flex justify-between items-center gap-2 border-b border-peach-200 dark:border-loam-700 pb-2.5">
+                  <h4 class="text-sm font-black" data-i18n="dashSoilTitle">🧪 মাটি পরীক্ষা ও সার</h4>
+                  <span id="dash-soil-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-peach-100 dark:bg-mint-300/15 text-amber-900 dark:text-mint-300">পলি দোআঁশ</span>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden bg-stone-900 aspect-[16/9]">
+                  <img src="assets/soil-hands.jpg" alt="Alluvial Soil" class="w-full h-full object-cover">
+                  <div class="absolute bottom-2 left-2 bg-black/75 text-white text-[10px] font-semibold px-2 py-0.5 rounded">সংগ্রহীত: মাঠ প্রোফাইল #AEZ-9</div>
+                </div>
+
+                <!-- 3 Soil Progress Bars -->
+                <div class="space-y-2 text-[11px]">
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-stone-600 dark:text-slate-400" data-i18n="dashSoilPh">মাটির অম্লত্ব (pH):</span><strong id="dash-soil-ph" class="text-paddy-900 dark:text-mint-300">6.4</strong></div>
+                    <div class="h-1.5 rounded-full bg-peach-100 dark:bg-loam-800 overflow-hidden"><div id="dash-soil-ph-bar" class="h-full bg-paddy-800 dark:bg-mint-300 rounded-full" style="width: 65%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-stone-600 dark:text-slate-400" data-i18n="dashSoilCarbon">জৈব কার্বন:</span><strong id="dash-soil-carbon" class="text-paddy-900 dark:text-mint-300">১.৮% (ভালো)</strong></div>
+                    <div class="h-1.5 rounded-full bg-peach-100 dark:bg-loam-800 overflow-hidden"><div id="dash-soil-carbon-bar" class="h-full bg-amber-600 dark:bg-mint-300 rounded-full" style="width: 68%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-stone-600 dark:text-slate-400" data-i18n="dashSoilMoisture">আর্দ্রতা (Moisture):</span><strong id="dash-soil-moisture" class="text-cyan-800 dark:text-teal-200">42%</strong></div>
+                    <div class="h-1.5 rounded-full bg-peach-100 dark:bg-loam-800 overflow-hidden"><div id="dash-soil-moist-bar" class="h-full bg-cyan-600 dark:bg-teal-300 rounded-full" style="width: 42%"></div></div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center text-xs bg-peach-50 dark:bg-loam-800 p-2.5 rounded-xl border border-peach-200 dark:border-loam-700">
+                  <div><div class="text-[10px] text-stone-500 dark:text-slate-400" data-i18n="urea">ইউরিয়া</div><strong><span id="dash-urea-val">26</span> <span data-i18n="unitKg">কেজি</span></strong></div>
+                  <div><div class="text-[10px] text-stone-500 dark:text-slate-400" data-i18n="tsp">টিএসপি</div><strong><span id="dash-tsp-val">14</span> <span data-i18n="unitKg">কেজি</span></strong></div>
+                  <div><div class="text-[10px] text-stone-500 dark:text-slate-400" data-i18n="mop">এমওপি</div><strong><span id="dash-mop-val">18</span> <span data-i18n="unitKg">কেজি</span></strong></div>
+                </div>
+              </div>
+              <button onclick="switchFarmerTab('soil')" class="w-full py-2.5 rounded-xl border border-peach-400 dark:border-mint-300 bg-peach-50 hover:bg-peach-200 dark:bg-loam-800 dark:hover:bg-mint-300/10 text-paddy-950 dark:text-mint-300 text-xs font-extrabold transition" data-i18n="dashSoilBtn">পূর্ণাঙ্গ মৃত্তিকা রিপোর্ট →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Haat Rates & Wholesale Alert Card (Matches bottom section of Image 1) -->
+        <div class="bg-white dark:bg-loam-900 rounded-2xl border border-peach-300 dark:border-loam-700 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-black text-paddy-950 dark:text-white" data-i18n="dashMarketTitle">🏪 স্থানীয় হাটদর ও কৃষি বাজার ইন্টেলিজেন্স</h3>
+              <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-0.5" data-i18n="dashMarketSub">ময়মনসিংহ বিভাগের প্রধান পাইকারি বাজার ও সরকারি ভর্তুকিযুক্ত উপকরণের লাইভ দর</p>
+            </div>
+            <button onclick="switchFarmerTab('market')" class="px-4 py-2 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="dashMarketBtn">+ ফসল বিক্রির বিজ্ঞাপন দিন</button>
+          </div>
+
+          <div id="dash-market-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+          <div class="p-3.5 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs text-amber-950 dark:text-slate-200">
+              <i data-lucide="truck" class="w-4 h-4 text-terracotta-600 dark:text-mint-300 shrink-0"></i>
+              <span data-i18n="dashMarketPoolText">কৃষিমিত্র পাইকারি পুল: ময়মনসিংহের যাচাইকৃত পাইকার ও আড়তের সাথে বিনা কমিশনে সরাসরি বিক্রি করুন।</span>
+            </div>
+            <button onclick="switchFarmerTab('market')" class="px-3.5 py-2 rounded-xl bg-white dark:bg-loam-900 border border-peach-300 dark:border-mint-300/40 text-paddy-950 dark:text-mint-300 text-xs font-extrabold shrink-0 hover:bg-peach-100 transition" data-i18n="dashMarketPoolBtn">পাইকারি অফার দেখুন →</button>
+          </div>
+        </div>
+
+        <!-- Bottom 3 SDG / PWA / Helpline Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-[#eaf6ef] dark:bg-loam-900 border border-emerald-200/80 dark:border-loam-700 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white dark:bg-loam-800 text-paddy-800 dark:text-mint-300 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-loam-700"><i data-lucide="leaf" class="w-4 h-4"></i></span>
+            <div>
+              <div class="text-[10px] font-bold text-paddy-800 dark:text-mint-300" data-i18n="sdgMetric1Label">লক্ষ্য ২.৩ ও ২.৪ সক্রিয়</div>
+              <div class="text-sm font-black text-paddy-950 dark:text-white mt-0.5" data-i18n="sdgMetric1Val">উৎপাদনশীলতা +১৫–১৮%</div>
+              <p class="text-[11px] text-stone-600 dark:text-slate-400 mt-0.5" data-i18n="sdgMetric1Sub">ক্ষুদ্র কৃষকের দ্রুত রোগ শনাক্তকরণ ও সুরক্ষায়</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#fdf0e7] dark:bg-loam-900 border border-peach-300 dark:border-loam-700 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white dark:bg-loam-800 text-terracotta-600 dark:text-mint-300 flex items-center justify-center shrink-0 border border-peach-300 dark:border-loam-700"><i data-lucide="wifi-off" class="w-4 h-4"></i></span>
+            <div>
+              <div class="text-[10px] font-bold text-terracotta-600 dark:text-amber-300" data-i18n="sdgMetric2Label">নেটওয়ার্কহীন সমাধান</div>
+              <div class="text-sm font-black text-stone-900 dark:text-white mt-0.5" data-i18n="sdgMetric2Val">অফলাইন-ফার্স্ট PWA</div>
+              <p class="text-[11px] text-stone-600 dark:text-slate-400 mt-0.5" data-i18n="sdgMetric2Sub">দুর্বল নেটওয়ার্কেও তাৎক্ষণিক ডায়াগনস্টিক প্রিভিউ</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#eef6fb] dark:bg-loam-900 border border-sky-200/80 dark:border-loam-700 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white dark:bg-loam-800 text-cyan-800 dark:text-mint-300 flex items-center justify-center shrink-0 border border-sky-200 dark:border-loam-700"><i data-lucide="phone-call" class="w-4 h-4"></i></span>
+            <div>
+              <div class="text-[10px] font-bold text-cyan-800 dark:text-teal-200" data-i18n="sdgMetric3Label">জরুরি হেল্পলাইন</div>
+              <div class="text-sm font-black text-stone-900 dark:text-white mt-0.5" data-i18n="sdgMetric3Val">১৬১২৩ (টোল-ফ্রি)</div>
+              <p class="text-[11px] text-stone-600 dark:text-slate-400 mt-0.5" data-i18n="sdgMetric3Sub">উপজেলা কৃষি ও মৎস্য কর্মকর্তার সাথে সরাসরি সংযোগ</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CROP DOCTOR (Matches Stitch Image 2) -->
+      <section id="tab-crop" class="ftab-content hidden space-y-6 animate-fade-up">
+        <!-- Offline-ready Banner -->
+        <div class="bg-white dark:bg-loam-900 rounded-2xl p-4 sm:p-5 border border-peach-300 dark:border-loam-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#e9f7f0] dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300 flex items-center justify-center shrink-0"><i data-lucide="cpu" class="w-5 h-5"></i></span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-sm sm:text-base font-black text-paddy-950 dark:text-white" data-i18n="cropHeaderTitle">ফসলডাক্তার — পাতার ছবি দেখে তাৎক্ষণিক পরামর্শ</h2>
+                <span class="text-[10px] bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950 px-2 py-0.5 rounded font-bold" data-i18n="cropHeaderBadge">প্রোটোটাইপ • Round 3 MobileNetV2 লক্ষ্য</span>
+              </div>
+              <p class="text-xs text-stone-500 dark:text-slate-400 mt-0.5" data-i18n="cropHeaderSub">নমুনা পাতা দেখুন বা আপনার ক্ষেতের পাতার ছবি তুলুন</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-peach-100 dark:bg-loam-800 text-amber-900 dark:text-mint-300 border border-peach-300 dark:border-loam-700 shrink-0">DAE কৃষি হাতবই ভিত্তিক</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left 5 Cols: Reticle Leaf Viewer + Upload / Presets + 3 Env Metrics -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3.5 shadow-sm">
+              <div class="relative rounded-xl overflow-hidden bg-loam-950 aspect-[4/3]">
+                <img id="crop-preview-img" src="assets/rice-blast.jpg" alt="Crop Leaf Specimen" class="w-full h-full object-cover">
+                <div id="crop-scan-overlay" class="hidden absolute inset-0 bg-black/55 backdrop-blur-[1px] flex items-center justify-center">
+                  <div class="scan-beam"></div>
+                  <div class="px-4 py-2 rounded-full bg-paddy-950 dark:bg-loam-800 text-white dark:text-mint-300 text-xs font-bold border border-mint-300/40" data-i18n="cropScanningText">পাতার দাগ পরীক্ষা করা হচ্ছে...</div>
+                </div>
+                <span id="crop-status-badge" class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full shadow"></span>
+                <span id="crop-ai-badge" data-i18n="cropAiImageBadge" class="absolute top-3 right-3 bg-black/75 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/15">নমুনা • এআই ছবি</span>
+                <div class="reticle-box absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-20 rounded-lg flex items-center justify-center">
+                  <span id="crop-lesion-label" class="text-[10px] font-extrabold text-amber-200 bg-black/70 px-2 py-0.5 rounded">ব্লাস্ট স্পট • ৪২%</span>
+                </div>
+              </div>
+
+              <!-- Upload & Sample Selector Buttons -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition">
+                  <i data-lucide="camera" class="w-4 h-4"></i>
+                  <span data-i18n="cropUploadBtn">নতুন ছবি তুলুন</span>
+                  <input type="file" id="crop-file-input" accept="image/*" class="hidden" onchange="handleCropUpload(event)">
+                </label>
+                <button type="button" onclick="selectCropPreset(currentCropPreset)" class="py-2.5 px-3 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800 hover:bg-peach-200 text-stone-800 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span data-i18n="cropRescanBtn">পুনরায় স্ক্যান</span>
+                </button>
+              </div>
+
+              <!-- GrabCut Background Cleanup Toggle (Matches API ?grabcut=true/false) -->
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-peach-50/80 dark:bg-loam-800 border border-peach-200 dark:border-loam-700 cursor-pointer text-[11px]">
+                <span class="font-bold text-stone-700 dark:text-slate-200 flex items-center gap-1.5">
+                  <i data-lucide="scissors" class="w-3.5 h-3.5 text-paddy-800 dark:text-mint-300"></i>
+                  <span data-i18n="cropGrabcutLabel">GrabCut ব্যাকগ্রাউন্ড পরিষ্কার করুন</span>
+                </span>
+                <input id="crop-grabcut-toggle" type="checkbox" onchange="selectCropPreset(currentCropPreset)" class="w-4 h-4 accent-[#0b3d2e] dark:accent-[#5eead4] rounded cursor-pointer">
+              </label>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <span class="text-[11px] font-bold text-stone-500 dark:text-slate-400 mr-0.5" data-i18n="cropSampleLabel">নমুনা পাতা:</span>
+                <button onclick="selectCropPreset('Rice___Blast')" id="crop-preset-Rice___Blast" data-i18n="cropPresetBlast" class="crop-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950">ধানের ব্লাস্ট</button>
+                <button onclick="selectCropPreset('Rice___Brown_spot')" id="crop-preset-Rice___Brown_spot" data-i18n="cropPresetBrown" class="crop-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-peach-100 dark:bg-loam-800 text-stone-700 dark:text-slate-300">বাদামী দাগ</button>
+                <button onclick="selectCropPreset('Potato___Late_blight')" id="crop-preset-Potato___Late_blight" data-i18n="cropPresetPotato" class="crop-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-peach-100 dark:bg-loam-800 text-stone-700 dark:text-slate-300">আলুর নাবি ধসা</button>
+                <button onclick="selectCropPreset('Rice___Healthy')" id="crop-preset-Rice___Healthy" data-i18n="cropPresetHealthy" class="crop-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-peach-100 dark:bg-loam-800 text-stone-700 dark:text-slate-300">সুস্থ ধান পাতা</button>
+                <button onclick="selectCropPreset('Uncertain_Test')" id="crop-preset-Uncertain_Test" data-i18n="cropPresetUncertain" class="crop-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-peach-100 dark:bg-loam-800 text-amber-800 dark:text-amber-300">অনিশ্চিত (&lt;৫০%)</button>
+              </div>
+
+              <p id="crop-custom-note" class="hidden text-[11px] bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 px-3 py-2 rounded-lg" data-i18n="cropCustomPhotoNote"></p>
+            </div>
+
+            <!-- 3 Environment Cards -->
+            <div class="grid grid-cols-3 gap-2.5 text-center text-xs bg-white dark:bg-loam-900 p-3.5 rounded-2xl border border-peach-300 dark:border-loam-700">
+              <div class="p-2.5 bg-peach-50 dark:bg-loam-800 rounded-xl"><div class="text-[10px] text-stone-500 dark:text-slate-400" data-i18n="cropEnvHumidity">আর্দ্রতা</div><strong id="crop-humidity" class="text-sm font-black"></strong></div>
+              <div class="p-2.5 bg-peach-50 dark:bg-loam-800 rounded-xl"><div class="text-[10px] text-stone-500 dark:text-slate-400" data-i18n="cropEnvTemp">তাপমাত্রা</div><strong id="crop-temp" class="text-sm font-black"></strong></div>
+              <div class="p-2.5 bg-rose-50 dark:bg-rose-950/30 rounded-xl"><div class="text-[10px] text-rose-700 dark:text-rose-300" data-i18n="cropEnvSeverity">ক্ষতির মাত্রা</div><strong id="crop-severity" class="text-xs font-black text-rose-700 dark:text-rose-300"></strong></div>
+            </div>
+          </div>
+
+          <!-- Right 7 Cols: Rich Diagnosis Card + 3-Step Prescription Card -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Diagnosis Summary Card -->
+            <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3 shadow-sm">
+              <div class="flex flex-wrap justify-between items-start gap-3">
+                <div>
+                  <span id="crop-certainty-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#e9f7f0] dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300">নিশ্চিত শনাক্তকরণ</span>
+                  <h3 id="crop-disease-name" class="text-lg sm:text-xl font-black text-paddy-950 dark:text-white mt-1.5"></h3>
+                  <div id="crop-scientific-name" class="text-xs text-stone-500 dark:text-slate-400 italic"></div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] text-stone-500 dark:text-slate-400 font-bold" data-i18n="cropConfidenceLabel">নিশ্চিত মাত্রা</div>
+                  <div id="crop-confidence" class="text-3xl font-black text-paddy-900 dark:text-mint-300 leading-none mt-0.5"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="h-2.5 rounded-full bg-peach-100 dark:bg-loam-800 overflow-hidden">
+                  <div id="crop-severity-bar" class="h-full bg-amber-500 transition-all duration-500 rounded-full" style="width: 45%"></div>
+                </div>
+              </div>
+              <p id="crop-desc" class="text-xs text-stone-600 dark:text-slate-300 leading-relaxed"></p>
+              <!-- Top-3 Differential Probabilities (Matches API top_3_predictions) -->
+              <div class="pt-2 border-t border-peach-200 dark:border-loam-700 space-y-1.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-slate-400" data-i18n="cropTop3Title">শীর্ষ ৩টি সম্ভাব্য রোগ (Top-3 API Probabilities):</div>
+                <div id="crop-top3-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+              </div>
+            </div>
+
+            <!-- 3-Step Scientific Treatment Plan -->
+            <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-4 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-peach-200 dark:border-loam-700 pb-3">
+                <h3 class="text-sm font-black flex items-center gap-2 text-paddy-950 dark:text-white">
+                  <i data-lucide="clipboard-check" class="w-4 h-4 text-paddy-800 dark:text-mint-300"></i>
+                  <span data-i18n="cropRxTitle">৩-ধাপের বৈজ্ঞানিক চিকিৎসা প্রেসক্রিপশন (DAE)</span>
+                </h3>
+                <button onclick="speakCropPrescription()" class="px-3 py-1.5 rounded-xl bg-peach-100 dark:bg-mint-300/15 text-paddy-950 dark:text-mint-300 border border-peach-300 dark:border-mint-300/30 text-xs font-bold hover:bg-peach-200 transition" data-i18n="cropListenBtn">🔊 শুনে নিন</button>
+              </div>
+              <div id="crop-rx-list" class="space-y-2.5 text-xs"></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button id="crop-escalate-btn" onclick="escalateCropToOfficer()" class="py-2.5 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="cropEscalateBtn">👨‍🔬 কৃষি কর্মকর্তাকে পাঠান</button>
+                <button onclick="askBotFromCrop()" class="py-2.5 px-3 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-loam-800 dark:hover:bg-loam-700 text-white dark:text-mint-300 border border-transparent dark:border-mint-300/40 text-xs font-bold transition" data-i18n="cropAskBotBtn">কৃষিবটকে জিজ্ঞেস করুন</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organic Management + Nearby Verified Dealer & Quick Bot Strip (Matches Middle of Image 2) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-4 shadow-sm">
+            <h3 class="text-sm font-black text-paddy-950 dark:text-white" data-i18n="cropOrganicTitle">🌿 জৈব ব্যবস্থাপনা ও দীর্ঘমেয়াদি প্রতিরোধ নীতি</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[#e9f7f0] dark:bg-loam-800 border border-emerald-200 dark:border-mint-300/30 space-y-1">
+                <strong class="text-paddy-900 dark:text-mint-300 block">নির্বাচিত জৈব প্রতিকার (API)</strong>
+                <p id="crop-organic-box" class="text-stone-700 dark:text-slate-200 leading-relaxed"></p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700 space-y-1">
+                <strong class="text-paddy-900 dark:text-mint-300 block">পটাশ ও সিলিকা সহায়ক</strong>
+                <p class="text-stone-600 dark:text-slate-300 leading-relaxed">সুষম পটাশ ও জিংক পাতার কোষপ্রাচীর শক্ত করে, ফলে ছত্রাক ও ব্যাকটেরিয়া সহজে আক্রমণ করতে পারে না।</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700 text-xs text-stone-700 dark:text-mint-200 flex items-center justify-between gap-2">
+              <span><strong>সমর্থিত ২৫টি রোগ শ্রেণি:</strong> মরিচ (২), আলু (৩), ধান (৬), টমেটো (১০), গম (৪) — সকল ফসল CNN Ready</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <!-- Nearby Verified Input Shop (Farmer-Side Read-Only Directory & SMS Pickup) -->
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-2.5 shadow-sm">
+              <div class="flex justify-between items-center">
+                <h3 class="text-xs font-black text-paddy-950 dark:text-white" data-i18n="cropDealerTitle">🏥 নিকটস্থ DAE-নিবন্ধিত দোকান (দর ও কল)</h3>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-paddy-900 dark:bg-mint-300/20 text-white dark:text-mint-300">সরকারি দর</span>
+              </div>
+              <div class="p-3 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700 flex items-center justify-between gap-2 text-xs">
+                <div>
+                  <strong class="text-stone-900 dark:text-white block">মেসার্স সততা এন্টারপ্রাইজ</strong>
+                  <span class="text-[11px] text-stone-500 dark:text-slate-400">স্টেশন বাজার, ময়মনসিংহ • ট্রুপার ৭৫ WP: ৳১১০</span>
+                </div>
+                <button onclick="showToast(currentLang === 'bn' ? 'দোকান নম্বর: +৮৮০ ১৭১১-০০৯৯৮৮ (নির্ধারিত দর)' : 'Verified Shop: +880 1711-009988 (Govt Rate)')" class="px-3 py-1.5 rounded-xl bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950 font-bold shrink-0" data-i18n="cropDealerCall">📞 কল করুন</button>
+              </div>
+            </div>
+
+            <!-- Inline Quick KrishiBot Prompt Card -->
+            <form onsubmit="submitInlineCropBot(event)" class="bg-paddy-900 dark:bg-loam-900 border border-paddy-950 dark:border-mint-300/40 text-white rounded-2xl p-4 space-y-2.5 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-black">
+                <span>🤖 কৃষিবট AI কে প্রশ্ন করুন</span>
+                <span class="text-[10px] text-emerald-200 dark:text-mint-300">তাৎক্ষণিক বাংলা উত্তর</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="crop-mini-bot-input" type="text" placeholder="যেমন: বৃষ্টির পর কখন স্প্রে করব?" class="flex-1 text-xs p-2 rounded-xl bg-white/95 dark:bg-loam-800 text-stone-900 dark:text-white border-0">
+                <button type="submit" class="px-3 py-2 rounded-xl bg-terracotta-500 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold"><i data-lucide="send" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Community Outbreak Feed (Matches Bottom of Image 2) -->
+        <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-paddy-950 dark:text-white" data-i18n="cropCommTitle">সাম্প্রতিক এলাকার রোগ শনাক্তকরণ ও কমিউনিটি ফিড</h3>
+            <span class="text-[11px] font-bold text-terracotta-600 dark:text-mint-300">ময়মনসিংহ সদর ও পার্শ্ববর্তী উপজেলা</span>
+          </div>
+          <div id="crop-community-feed" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- 3. SOIL HEALTH (Matches Stitch Image 3) -->
+      <section id="tab-soil" class="ftab-content hidden space-y-6 animate-fade-up">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <span class="text-[11px] font-bold text-terracotta-600 dark:text-mint-300">▲ কৃষি মৃত্তিকা প্রযুক্তি ও SRDI নির্দেশিকা</span>
+            <h2 class="text-xl sm:text-2xl font-black text-paddy-950 dark:text-white mt-0.5" data-i18n="soilTitle">মাটিপরীক্ষা: এআই মৃত্তিকা বিশ্লেষণ ও সুষম সার সুপারিশ</h2>
+            <p class="text-xs text-stone-500 dark:text-slate-400 mt-0.5" data-i18n="soilSub">মাঠপর্যায়ের প্রাথমিক অনুমান (ল্যাব পরীক্ষার বিকল্প নয় • SRDI ও DAE নির্দেশিকা ভিত্তিক)</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-[#fff2e2] dark:bg-mint-300/15 text-amber-950 dark:text-mint-300 border border-amber-300/80 dark:border-mint-300/40 text-xs font-extrabold">AEZ-9 পুরাতন ব্রহ্মপুত্র প্লাবনভূমি</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left 6 Cols: Soil Sample Viewer + Swatch Selector + pH Gauge + 5-Column Nutrient Strip -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-4 shadow-sm">
+              <div class="relative rounded-xl overflow-hidden bg-stone-950 aspect-[16/9]">
+                <img id="soil-preview-img" src="assets/soil-hands.jpg" alt="Alluvial Soil Sample" class="w-full h-full object-cover">
+                <div class="absolute top-3 left-3 bg-black/75 text-emerald-300 text-[10px] font-mono font-bold px-2.5 py-1 rounded-md border border-white/15">SOIL_PROFILE // AEZ-9</div>
+                <div id="soil-moisture-pill" class="absolute bottom-3 left-3 bg-black/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">আর্দ্রতা: ৪২% (পরিমিত)</div>
+                <label class="cursor-pointer absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-terracotta-500 hover:bg-terracotta-600 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-[11px] font-extrabold flex items-center gap-1.5 shadow">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="soilUploadBtn">মাটির ছবি দিন</span>
+                  <input type="file" id="soil-file-input" accept="image/*" class="hidden" onchange="handleSoilUpload(event)">
+                </label>
+              </div>
+
+              <p id="soil-custom-note" class="hidden text-[11px] bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 px-3 py-2 rounded-xl" data-i18n="soilCustomPhotoNote"></p>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-stone-500">শনাক্তকৃত শ্রেণি:</span>
+                  <span id="soil-type-badge" class="px-3 py-1 rounded-xl bg-peach-100 dark:bg-mint-300/15 text-paddy-950 dark:text-mint-300 border border-peach-300 dark:border-mint-300/40 text-xs font-black"></span>
+                </div>
+                <span id="soil-carbon-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#e9f7f0] dark:bg-loam-800 text-paddy-900 dark:text-mint-300"></span>
+              </div>
+
+              <!-- 3 Visual Texture Selector Cards -->
+              <div>
+                <div class="text-xs font-bold text-stone-600 dark:text-slate-300 mb-2" data-i18n="soilPhotoPrompt">মাটির ধরন নির্বাচন করুন (ভিজ্যুয়াল প্রোফাইল):</div>
+                <div id="soil-visual-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+              </div>
+
+              <!-- pH Scale Bar -->
+              <div class="pt-2 border-t border-peach-200 dark:border-loam-700 space-y-2">
+                <div class="flex justify-between items-center text-xs font-bold">
+                  <span data-i18n="soilPhScaleTitle">মাটির অম্লত্ব ও পুষ্টি ভারসাম্য (আনুমানিক pH)</span>
+                  <span class="text-paddy-900 dark:text-mint-300">pH <span id="soil-ph-val">6.4</span> • <span id="soil-carbon-val">1.8%</span></span>
+                </div>
+                <div class="relative h-2.5 rounded-full bg-gradient-to-r from-rose-500 via-emerald-500 to-cyan-500">
+                  <div id="soil-ph-marker" class="absolute -top-1 w-4 h-4 rounded-full bg-white border-4 border-paddy-950 dark:border-mint-300 shadow transition-all duration-300" style="left: 48%;"></div>
+                </div>
+                <div class="flex justify-between text-[10px] font-semibold text-stone-500 dark:text-slate-400">
+                  <span data-i18n="soilAcidic">অম্লীয় (৪.৫)</span>
+                  <span data-i18n="soilNeutral">উপযুক্ত (৬.৫)</span>
+                  <span data-i18n="soilAlkaline">ক্ষারীয় (৮.৫)</span>
+                </div>
+              </div>
+
+              <!-- 5-Column Nutrient Level Strip -->
+              <div class="pt-2 border-t border-peach-200 dark:border-loam-700">
+                <div class="text-[11px] font-bold text-stone-600 dark:text-slate-300 mb-2">প্রধান পুষ্টি উপাদানের বর্তমান স্থিতি (N / P / K / S / Zn):</div>
+                <div id="soil-nutrient-bars" class="grid grid-cols-5 gap-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 6 Cols: Land & Crop Survey Form + SRDI Note -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-4 shadow-sm">
+              <div class="flex items-center justify-between border-b border-peach-200 dark:border-loam-700 pb-2.5">
+                <h3 class="text-sm font-black text-paddy-950 dark:text-white" data-i18n="soilFormTitle">জমি ও ফসলের তথ্য ফরম</h3>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-peach-100 dark:bg-loam-800 text-stone-600 dark:text-slate-300">৩-ধাপ সমীক্ষা</span>
+              </div>
+
+              <div class="space-y-3.5 text-xs">
+                <div>
+                  <label class="block font-bold text-stone-700 dark:text-slate-300 mb-1.5" data-i18n="soilCropLabel">বর্তমান/লক্ষ্য ফসল:</label>
+                  <select id="soil-crop-select" onchange="updateSoilCalculator()" class="w-full font-semibold p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+                    <option value="rice">Boro Rice (বোরো ধান • ব্রি-২৮/২৯)</option>
+                    <option value="potato">Potato (ডায়মন্ড আলু)</option>
+                    <option value="mustard">Mustard (সরিষা)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-stone-700 dark:text-slate-300 mb-1.5" data-i18n="soilPrevCropLabel">পূর্ববর্তী মৌসুমের ফসল:</label>
+                  <select id="soil-prev-crop" onchange="updateSoilCalculator()" class="w-full font-semibold p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+                    <option value="aman">রোপা আমন ধান (Aman Paddy)</option>
+                    <option value="jute">পাট / ডাল জাতীয় ফসল (Jute / Pulse)</option>
+                    <option value="fallow">পতিত জমি (Fallow)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-stone-700 dark:text-slate-300 mb-1.5" data-i18n="soilIrrigLabel">সেচের প্রধান উৎস:</label>
+                  <select id="soil-irrig-select" class="w-full font-semibold p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+                    <option>অগভীর নলকূপ (STW • জমিতে পানি থাকে)</option>
+                    <option>গভীর নলকূপ (DTW)</option>
+                    <option>বৃষ্টিনির্ভর (Rainfed)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-bold text-stone-700 dark:text-slate-300 mb-2">
+                    <span data-i18n="soilAreaLabel">জমির পরিমাণ:</span>
+                    <span class="text-paddy-900 dark:text-mint-300 font-black"><span id="soil-bigha-val">1</span> <span data-i18n="soilUnitBigha">বিঘা</span> (৩৩ শতক/বিঘা)</span>
+                  </div>
+                  <input id="soil-bigha-slider" type="range" min="1" max="10" value="1" oninput="updateSoilCalculator()" class="w-full cursor-pointer">
+                </div>
+
+                <button type="button" onclick="updateSoilCalculator(); showToast(currentLang === 'bn' ? 'সারের তালিকা হালনাগাদ করা হয়েছে' : 'NPK schedule recalculated')" class="w-full py-2.5 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="soilCalcBtn">পুনরায় সার চার্ট গণনা করুন</button>
+              </div>
+            </div>
+
+            <!-- SRDI Advisory Note -->
+            <div class="bg-[#fdece6] dark:bg-loam-900 border border-rose-200 dark:border-loam-700 p-4 rounded-2xl text-xs space-y-1">
+              <div class="font-extrabold text-rose-900 dark:text-mint-300">⚑ SRDI ময়মনসিংহ আঞ্চলিক নির্দেশিকা:</div>
+              <p class="text-stone-700 dark:text-slate-300 leading-relaxed">ব্রহ্মপুত্র প্লাবনভূমির জমিতে জিংক ও সালফার ঘাটতি দেখা যায়। ধানের চিটা রোধে কাইচ থোড় পর্যায়ে পটাশ ও দস্তা নিশ্চিত করুন।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Card Balanced NPK & Micronutrient Grid (Matches Stitch Image 3) -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-base font-black text-paddy-950 dark:text-white" data-i18n="soilRxSectionTitle">সুষম সার সুপারিশ (মোট জমির জন্য)</h3>
+            <button onclick="reserveBalancedInputPack()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-xs font-extrabold transition shadow-sm" data-i18n="soilOrderBtn">যাচাইকৃত দোকানে প্যাক রিজার্ভ</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700">
+              <div class="flex justify-between text-[10px] font-bold text-stone-500"><span class="px-2 py-0.5 rounded bg-peach-100 dark:bg-loam-800">নাইট্রোজেন</span><span>৩ কিস্তিতে</span></div>
+              <div class="text-sm font-black mt-2" data-i18n="urea">ইউরিয়া (Urea)</div>
+              <div class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1"><span id="npk-urea">26</span> <span data-i18n="unitKg" class="text-xs font-bold">কেজি</span></div>
+              <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-1" data-i18n="soilUreaNote">৩ কিস্তিতে দিন (রোপণ, কুশি, থোড়)</p>
+            </div>
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700">
+              <div class="flex justify-between text-[10px] font-bold text-stone-500"><span class="px-2 py-0.5 rounded bg-peach-100 dark:bg-loam-800">ফসফরাস</span><span>এককালীন</span></div>
+              <div class="text-sm font-black mt-2" data-i18n="tsp">টিএসপি (TSP)</div>
+              <div class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1"><span id="npk-tsp">14</span> <span data-i18n="unitKg" class="text-xs font-bold">কেজি</span></div>
+              <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-1" data-i18n="soilTspNote">শেষ চাষে জমিতে মিশিয়ে দিন</p>
+            </div>
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700">
+              <div class="flex justify-between text-[10px] font-bold text-stone-500"><span class="px-2 py-0.5 rounded bg-peach-100 dark:bg-loam-800">পটাশিয়াম</span><span>২ কিস্তি</span></div>
+              <div class="text-sm font-black mt-2" data-i18n="mop">এমওপি (MoP)</div>
+              <div class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1"><span id="npk-mop">18</span> <span data-i18n="unitKg" class="text-xs font-bold">কেজি</span></div>
+              <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-1" data-i18n="soilMopNote">২ কিস্তিতে দিন (রোপণ ও কাইচ থোড়)</p>
+            </div>
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700">
+              <div class="flex justify-between text-[10px] font-bold text-stone-500"><span class="px-2 py-0.5 rounded bg-peach-100 dark:bg-loam-800">সালফার</span><span>জমি তৈরি</span></div>
+              <div class="text-sm font-black mt-2" data-i18n="soilGypsumTitle">জিপসাম (Gypsum)</div>
+              <div class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1"><span id="npk-gypsum">8</span> <span data-i18n="unitKg" class="text-xs font-bold">কেজি</span></div>
+              <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-1" data-i18n="soilGypsumNote">শেষ চাষে জমিতে প্রয়োগযোগ্য</p>
+            </div>
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700">
+              <div class="flex justify-between text-[10px] font-bold text-stone-500"><span class="px-2 py-0.5 rounded bg-peach-100 dark:bg-loam-800">দস্তা অণুখাদ্য</span><span>এককালীন</span></div>
+              <div class="text-sm font-black mt-2" data-i18n="soilZincTitle">জিংক সালফেট (দস্তা)</div>
+              <div class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1"><span id="npk-zinc">1.5</span> <span data-i18n="unitKg" class="text-xs font-bold">কেজি</span></div>
+              <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-1" data-i18n="soilZincNote">ধান রোপণের ১৫–২০ দিন পর</p>
+            </div>
+            <div class="bg-[#fdeee7] dark:bg-loam-800 p-4 rounded-2xl border border-peach-300 dark:border-mint-300/30">
+              <div class="flex justify-between text-[10px] font-bold"><span class="px-2 py-0.5 rounded bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950">জৈব সুরক্ষা কিট</span><span class="text-paddy-900 dark:text-mint-300">সাশ্রয় ২০%</span></div>
+              <div class="text-sm font-black mt-2" data-i18n="soilVermiTitle">ভার্মিকম্পোস্ট / গোবর</div>
+              <div class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1"><span id="npk-vermi">150</span> <span data-i18n="unitKg" class="text-xs font-bold">কেজি</span></div>
+              <p class="text-[11px] text-stone-600 dark:text-slate-300 mt-1" data-i18n="soilVermiNote">জৈব কার্বন ও মাটির স্বাস্থ্য সুরক্ষায়</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Split: Deep Green Savings Summary + 4-Stage Split Calendar -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 bg-paddy-900 dark:bg-loam-900 text-white p-5 rounded-2xl border border-paddy-950 dark:border-loam-700 flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-[10px] font-bold text-emerald-200 dark:text-mint-300">↗ সাশ্রয় ও ফলন পূর্বাভাস</span>
+              <h3 class="text-base font-black mt-1" data-i18n="soilSavingsPrefix">সুষম সার ব্যবহারে আনুমানিক সাশ্রয়:</h3>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-xl bg-white/10 dark:bg-loam-800 flex justify-between items-center">
+                <span>আনুমানিক সাশ্রয়</span>
+                <strong id="soil-total-savings" class="text-lg font-black text-amber-300 dark:text-mint-300">৳850</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-white/10 dark:bg-loam-800 flex justify-between items-center">
+                <span data-i18n="soilYieldPrefix">সম্ভাব্য ফলন বৃদ্ধি</span>
+                <strong id="soil-yield-boost" class="text-base font-black text-emerald-300 dark:text-mint-300">+12.4%</strong>
+              </div>
+            </div>
+            <div class="text-[11px] text-emerald-100/80 dark:text-slate-400" data-i18n="soilStandardNote">DAE নির্দেশিকা ভিত্তিক</div>
+          </div>
+
+          <div class="lg:col-span-8 bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-4">
+            <h3 class="text-sm font-black text-paddy-950 dark:text-white" data-i18n="soilTimelineTitle">📅 সার প্রয়োগের সঠিক ক্যালেন্ডার টাইমলাইন</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700">
+                <div class="text-[10px] font-bold text-terracotta-600 dark:text-mint-300">পর্যায় ০১</div>
+                <strong class="block mt-1">জমি তৈরি ও শেষ চাষ</strong>
+                <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-1">সম্পূর্ণ টিএসপি, জিপসাম ও অর্ধেক এমওপি মাটিতে মেশান।</p>
+              </div>
+              <div class="p-3 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700">
+                <div class="text-[10px] font-bold text-terracotta-600 dark:text-mint-300">পর্যায় ০২ (১৫ দিন)</div>
+                <strong class="block mt-1">১ম কিস্তি ইউরিয়া</strong>
+                <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-1">চারা রোপণের ১৫–২০ দিন পর দস্তা ও ১ম কিস্তি ইউরিয়া।</p>
+              </div>
+              <div class="p-3 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700">
+                <div class="text-[10px] font-bold text-terracotta-600 dark:text-mint-300">পর্যায় ০৩ (৩০ দিন)</div>
+                <strong class="block mt-1">কুশি পর্যায় (২য় কিস্তি)</strong>
+                <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-1">সর্বোচ্চ কুশি ছাড়ার সময় ২য় কিস্তি ইউরিয়া ছিটিয়ে দিন।</p>
+              </div>
+              <div class="p-3 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700">
+                <div class="text-[10px] font-bold text-terracotta-600 dark:text-mint-300">পর্যায় ০৪ (৫০ দিন)</div>
+                <strong class="block mt-1">থোড় পর্যায় + পটাশ</strong>
+                <p class="text-[11px] text-stone-500 dark:text-slate-400 mt-1">বাকি ইউরিয়া ও অর্ধেক পটাশ প্রয়োগ (বৃষ্টির পূর্বে নয়)।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. POND MONITOR (Matches Stitch Image 4) -->
+      <section id="tab-pond" class="ftab-content hidden space-y-6 animate-fade-up">
+        <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3 shadow-sm">
+          <div class="flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <h2 id="pond-title" class="text-lg sm:text-xl font-black text-paddy-950 dark:text-white"></h2>
+              <p id="pond-meta" class="text-xs text-stone-500 dark:text-slate-400 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="pond-select" onchange="updatePondView()" class="text-xs font-bold p-2 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+                <option value="pond1">Pond 1 (Carp &amp; Tilapia)</option>
+                <option value="pond2">Pond 2 (Thai Pangas)</option>
+              </select>
+              <button onclick="toggleManualPondForm()" class="px-3.5 py-2 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 hover:bg-peach-200 dark:bg-loam-800 text-xs font-bold transition" data-i18n="pondLogBtn">ম্যানুয়াল কিট টেস্ট ইনপুট</button>
+              <button onclick="togglePondCrisis()" id="pond-crisis-btn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shadow-sm" data-i18n="pondSimAlert">অক্সিজেন সংকট সিমুলেট করুন</button>
+            </div>
+          </div>
+          <div class="text-[11px] font-semibold px-3 py-2 rounded-xl bg-[#eef6fb] dark:bg-loam-800 text-cyan-950 dark:text-mint-300 border border-sky-200 dark:border-loam-700" data-i18n="pondTierNote"></div>
+        </div>
+
+        <div id="pond-manual-drawer" class="hidden bg-white dark:bg-loam-900 border-2 border-paddy-800 dark:border-mint-300/60 p-4 rounded-2xl grid grid-cols-1 sm:grid-cols-4 gap-3 items-end shadow-sm">
+          <div>
+            <label class="block text-[11px] font-bold mb-1" data-i18n="pondDoLabel">DO (mg/L)</label>
+            <input id="manual-do" type="number" step="0.1" value="5.4" class="w-full text-xs p-2 rounded-xl border border-peach-300 bg-peach-50 dark:bg-loam-800 dark:border-loam-700">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1" data-i18n="pondPhLabel">pH</label>
+            <input id="manual-ph" type="number" step="0.1" value="7.3" class="w-full text-xs p-2 rounded-xl border border-peach-300 bg-peach-50 dark:bg-loam-800 dark:border-loam-700">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1" data-i18n="pondTempLabel">Temp (°C)</label>
+            <input id="manual-temp" type="number" step="0.1" value="28.0" class="w-full text-xs p-2 rounded-xl border border-peach-300 bg-peach-50 dark:bg-loam-800 dark:border-loam-700">
+          </div>
+          <button onclick="applyManualPondReading()" class="py-2 px-4 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold" data-i18n="pondManualSave">হিসাব আপডেট করুন</button>
+        </div>
+
+        <!-- Top 2-Col Split: Pond Scene + Alert | 4 Stacked Threshold Spectrum Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 space-y-4">
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+              <div class="relative rounded-xl overflow-hidden aspect-[16/10] bg-stone-900">
+                <img src="assets/pond-aerators.jpg" alt="Aquaculture Pond Aerators" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-bold">পুকুর পর্যবেক্ষণ প্রোফাইল</span>
+              </div>
+            </div>
+            <div id="pond-alert-box" class="p-4 rounded-2xl text-xs leading-relaxed"></div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <!-- Metric Card 1: DO -->
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-2 shadow-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-stone-700 dark:text-slate-300" data-i18n="pondDoLabel">দ্রবীভূত অক্সিজেন (DO)</span>
+                <span id="pond-do-status" class="text-[10px] font-bold"></span>
+              </div>
+              <div class="text-2xl font-black"><span id="pond-do-val">5.8</span> <span class="text-xs font-normal text-stone-500">mg/L</span></div>
+              <div class="relative h-2 rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-600">
+                <div id="pond-do-bar" class="absolute -top-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-stone-900 shadow" style="left: 65%;"></div>
+              </div>
+            </div>
+            <!-- Metric Card 2: pH -->
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-2 shadow-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-stone-700 dark:text-slate-300" data-i18n="pondPhLabel">পানির পিএইচ (pH)</span>
+                <span id="pond-ph-status" class="text-[10px] font-bold"></span>
+              </div>
+              <div class="text-2xl font-black"><span id="pond-ph-val">7.6</span> <span class="text-xs font-normal text-stone-500">pH</span></div>
+              <div class="relative h-2 rounded-full bg-gradient-to-r from-amber-500 via-emerald-600 to-rose-500">
+                <div id="pond-ph-bar" class="absolute -top-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-stone-900 shadow" style="left: 52%;"></div>
+              </div>
+            </div>
+            <!-- Metric Card 3: Temp -->
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-2 shadow-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-stone-700 dark:text-slate-300" data-i18n="pondTempLabel">পানির তাপমাত্রা</span>
+                <span id="pond-temp-status" class="text-[10px] font-bold"></span>
+              </div>
+              <div class="text-2xl font-black"><span id="pond-temp-val">28.4</span> <span class="text-xs font-normal text-stone-500">°C</span></div>
+              <div class="relative h-2 rounded-full bg-gradient-to-r from-sky-400 via-emerald-500 to-rose-500">
+                <div id="pond-temp-bar" class="absolute -top-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-stone-900 shadow" style="left: 48%;"></div>
+              </div>
+            </div>
+            <!-- Metric Card 4: NH3 -->
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-2 shadow-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-stone-700 dark:text-slate-300" data-i18n="pondNh3Label">ক্ষতিকর অ্যামোনিয়া (NH3)</span>
+                <span id="pond-nh3-status" class="text-[10px] font-bold"></span>
+              </div>
+              <div class="text-2xl font-black"><span id="pond-nh3-val">0.02</span> <span class="text-xs font-normal text-stone-500">mg/L</span></div>
+              <div class="relative h-2 rounded-full bg-gradient-to-r from-emerald-600 via-amber-400 to-rose-600">
+                <div id="pond-nh3-bar" class="absolute -top-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-stone-900 shadow" style="left: 16%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Row: 24h DO Curve SVG (8 Cols) + Paddle Aerator Controls (4 Cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h3 class="text-sm font-black" data-i18n="pondChartTitle">২৪ ঘণ্টার দ্রবীভূত অক্সিজেন কার্ভ ও রাতের পূর্বাভাস</h3>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300" data-i18n="pondThresholdNote">বিপদসীমা: ৩.৫ mg/L</span>
+            </div>
+            <div id="pond-svg-chart" class="w-full h-48"></div>
+          </div>
+
+          <div class="lg:col-span-4 bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3 shadow-sm flex flex-col justify-between">
+            <div class="space-y-3">
+              <h3 class="text-sm font-black" data-i18n="pondAeratorPanelTitle">প্যাডেল এরেটর কন্ট্রোল ও পাওয়ার গ্রিড</h3>
+              <div id="pond-aerator-grid" class="space-y-2.5 text-xs"></div>
+            </div>
+            <button onclick="turnOnAllFarmerAerators()" class="w-full py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="pondAllOnBtn">জরুরি সব এরেটর চালু</button>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Daily Feed Advice & Fish Health Quick Scanner -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black" data-i18n="pondFeedTitle">বায়োমাস ও দৈনিক খাবার সুপারিশ</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#e9f7f0] dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300">লক্ষ্য FCR: ১.৩৫</span>
+            </div>
+            <div class="p-4 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-[10px] text-stone-500 dark:text-slate-400">আজকের দৈনিক প্রয়োগমাত্রা</div>
+                <div id="pond-feed-kg" class="text-3xl font-black text-paddy-900 dark:text-mint-300">৬০ কেজি</div>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <div id="pond-feed-split1" class="px-3 py-1 rounded-lg bg-white dark:bg-loam-900 border border-peach-200 dark:border-loam-700 font-bold">১ম কিস্তি (সকাল ৮:০০): ৩০ কেজি</div>
+                <div id="pond-feed-split2" class="px-3 py-1 rounded-lg bg-white dark:bg-loam-900 border border-peach-200 dark:border-loam-700 font-bold">২য় কিস্তি (বিকেল ৪:০০): ৩০ কেজি</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 flex flex-col justify-between space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black">🐟 মাছের স্বাস্থ্য ও রোগ স্ক্যানার</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-paddy-900 dark:bg-mint-300/20 text-white dark:text-mint-300">Round 3 CV মডেল</span>
+            </div>
+            <p class="text-xs text-stone-600 dark:text-slate-300">মাছের গায়ে লাল দাগ, ক্ষত বা পাখনা পচা দেখলে ছবি তুলে দ্রুত রোগের পরামর্শ নিন অথবা সরাসরি মৎস্য কর্মকর্তার কাছে পাঠান।</p>
+            <button onclick="switchFarmerTab('bot')" class="w-full py-2.5 rounded-xl border border-peach-300 dark:border-mint-300/40 bg-peach-50 hover:bg-peach-200 dark:bg-loam-800 text-paddy-950 dark:text-mint-300 text-xs font-extrabold transition">মাছের স্বাস্থ্য নিয়ে কৃষিবটকে জিজ্ঞেস করুন →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MARKET & HAAT (Matches Stitch Image 5) -->
+      <section id="tab-market" class="ftab-content hidden space-y-6 animate-fade-up">
+        <div class="bg-white dark:bg-loam-900 rounded-2xl border border-peach-300 dark:border-loam-700 p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#e9f7f0] dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300" data-i18n="marketBadge">মডিউল ৪ ও ৫ • HaatDor &amp; KrishiBazar</span>
+            <h2 class="text-xl font-black mt-1 text-paddy-950 dark:text-white" data-i18n="marketTitle">হাটদর ও সরাসরি কৃষিবাজার</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-bold text-stone-500 dark:text-slate-400" data-i18n="marketRegionLabel">হাট/জেলা:</span>
+            <select id="market-region-select" onchange="renderMarketPrices(); renderMarketForecast();" class="text-xs font-bold p-2 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+              <option value="mymensingh">Mymensingh (ময়মনসিংহ)</option>
+              <option value="bogura">Bogura (বগুড়া)</option>
+            </select>
+            <a href="#listing-form-box" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold transition">+ বিক্রির বিজ্ঞাপন দিন</a>
+          </div>
+        </div>
+
+        <div id="market-price-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Middle Row: 14-Day Forecast Chart + Crop Schedule -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h3 class="text-sm font-black" data-i18n="marketForecastTitle">আগামী ১৪ দিনের ধানের দাম পূর্বাভাস (প্রোটোটাইপ মডেল)</h3>
+              <span id="market-14d-peak" class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#e9f7f0] dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300"></span>
+            </div>
+            <div id="market-14d-chart" class="w-full h-44"></div>
+            <div id="market-best-window" class="p-3 rounded-xl bg-paddy-900 dark:bg-loam-800 text-white dark:text-mint-300 text-xs font-extrabold flex items-center justify-between"></div>
+          </div>
+
+          <div class="lg:col-span-4 bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3 shadow-sm">
+            <h3 class="text-sm font-black" data-i18n="marketSeasonTitle">রোপা আমন ও বোরো মৌসুমের সময়সূচী</h3>
+            <div class="p-3.5 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700 text-xs space-y-1">
+              <div class="flex justify-between font-bold"><strong>বোরো ধান সংগ্রহ</strong><span class="text-paddy-900 dark:text-mint-300">চলমান</span></div>
+              <p class="text-[11px] text-stone-600 dark:text-slate-300">৮০% দানা পেকে গেলে দ্রুত কেটে ফেলুন। বৃষ্টি এড়াতে শুকানোর ব্যবস্থা রাখুন।</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700 text-xs space-y-1">
+              <div class="flex justify-between font-bold"><strong>রোপা আমন বীজতলা</strong><span class="text-amber-800 dark:text-amber-300">আগামী ১৫ দিন</span></div>
+              <p class="text-[11px] text-stone-600 dark:text-slate-300">উঁচু ও নিষ্কাশনযোগ্য জমিতে ব্রি ধান-৮৭ বা বিনা-১৭ জাতের বীজতলা তৈরি করুন।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Marketplace Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form id="listing-form-box" onsubmit="handleNewListing(event)" class="lg:col-span-4 bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3 shadow-sm h-fit">
+            <h3 class="text-sm font-black" data-i18n="marketFormTitle">নতুন ফসল/মাছ বিক্রির ফর্ম</h3>
+            <select id="listing-product" class="w-full text-xs font-semibold p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+              <option value="Boro Paddy (বোরো ধান)">Boro Paddy (বোরো ধান)</option>
+              <option value="Fresh Rui Fish (তাজা রুই মাছ)">Fresh Rui Fish (তাজা রুই মাছ)</option>
+              <option value="Diamond Potato (ডায়মন্ড আলু)">Diamond Potato (ডায়মন্ড আলু)</option>
+            </select>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="listing-qty" type="text" required data-i18n-placeholder="marketQtyPlaceholder" placeholder="পরিমাণ (৫০০ কেজি)" class="text-xs p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+              <input id="listing-price" type="text" required data-i18n-placeholder="marketPricePlaceholder" placeholder="দর (৳১,৩০০/মণ)" class="text-xs p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+            </div>
+            <input id="listing-location" type="text" required data-i18n-placeholder="marketLocationPlaceholder" placeholder="উপজেলা ও জেলা" class="w-full text-xs p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 font-extrabold text-xs transition" data-i18n="marketSubmitBtn">বিজ্ঞাপন প্রকাশ করুন</button>
+          </form>
+
+          <div class="lg:col-span-8 bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-3 shadow-sm">
+            <h3 class="text-sm font-black" data-i18n="marketListingsTitle">সক্রিয় ক্রেতা ও পাইকারি চাহিদা</h3>
+            <div id="market-listings-container" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. KRISHIBOT (Matches Stitch Image 6) -->
+      <section id="tab-bot" class="ftab-content hidden space-y-6 animate-fade-up">
+        <div class="bg-paddy-900 dark:bg-loam-900 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-paddy-950 dark:border-loam-700 shadow-sm">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-white/15 dark:bg-mint-300/15 flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-6 h-6 text-emerald-200 dark:text-mint-300"></i></div>
+            <div>
+              <h2 class="text-lg font-black" data-i18n="botTitle">কৃষিবট AI — আপনার ২৪/৭ বাংলা কৃষি ও মৎস্য বিশেষজ্ঞ</h2>
+              <p class="text-xs text-emerald-100/85 dark:text-slate-300" data-i18n="botSub">আবহাওয়া ও DAE নির্দেশিকা যুক্ত প্রোটোটাইপ চ্যাটবট</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-extrabold">
+            <button onclick="simulateVoiceInput()" class="px-3.5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 dark:bg-mint-300 text-white dark:text-mint-950 flex items-center gap-1.5 transition"><i data-lucide="mic" class="w-3.5 h-3.5"></i> বাংলা ভয়েস</button>
+            <button onclick="document.getElementById('bot-input').focus()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition">টেক্সট</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left 4 Cols Sidebar -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-2.5 shadow-sm">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-600 dark:text-mint-300" data-i18n="botQuickTitle">দ্রুত প্রশ্নাবলী</h3>
+              <div id="bot-quick-chips" class="space-y-2"></div>
+            </div>
+
+            <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-2 shadow-sm">
+              <h3 class="text-xs font-extrabold text-stone-700 dark:text-white" data-i18n="botRecentTitle">সাম্প্রতিক কথোপকথন</h3>
+              <div class="p-2.5 rounded-xl bg-peach-50 dark:bg-loam-800 text-xs font-semibold flex justify-between"><span>বোরো ধানের ব্লাস্ট</span><span class="text-[10px] text-paddy-800 dark:text-mint-300">চলমান</span></div>
+              <div class="p-2.5 rounded-xl bg-peach-50/50 dark:bg-loam-800/60 text-xs flex justify-between"><span>পুকুর অক্সিজেন ঝুঁকি</span><span class="text-[10px] text-stone-400">গতকাল</span></div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#fdeee3] dark:bg-loam-900 border border-peach-300 dark:border-loam-700 text-xs text-amber-950 dark:text-slate-300 leading-relaxed" data-i18n="botVoiceTip">
+              ভয়েস মোড টিপস: লিখতে না পারলে মাইক্রোফোন বাটনে চাপ দিয়ে সরাসরি বাংলায় বলুন।
+            </div>
+          </div>
+
+          <!-- Right 8 Cols Chat Log -->
+          <div class="lg:col-span-8 bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 flex flex-col justify-between min-h-[430px] shadow-sm">
+            <div class="flex items-center justify-between border-b border-peach-200 dark:border-loam-700 pb-2.5 mb-3 text-xs">
+              <span class="font-bold text-stone-600 dark:text-mint-300">● সক্রিয় পরামর্শ সেশন • ময়মনসিংহ সদর</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#eef6fb] dark:bg-loam-800 text-cyan-800 dark:text-mint-300 font-bold text-[10px]">বৃষ্টি সতর্কতা: ৪০%</span>
+            </div>
+            <div id="bot-chat-log" class="space-y-3.5 max-h-[380px] overflow-y-auto pr-1"></div>
+            <form onsubmit="handleBotSubmit(event)" class="mt-4 pt-3 border-t border-peach-200 dark:border-loam-700 flex items-center gap-2">
+              <button type="button" id="bot-voice-btn" onclick="simulateVoiceInput()" class="px-3.5 py-2.5 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-loam-800 text-white dark:text-mint-300 border border-transparent dark:border-mint-300/40 font-bold text-xs flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+                <span id="bot-voice-label" data-i18n="botVoiceBtn">বাংলায় বলুন</span>
+              </button>
+              <input id="bot-input" type="text" data-i18n-placeholder="botInputPlaceholder" placeholder="আপনার কৃষি বা মাছ চাষের প্রশ্ন লিখুন..." class="flex-1 text-xs p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+              <button type="submit" class="p-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 transition"><i data-lucide="send" class="w-4 h-4"></i></button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PORTAL 2: COMMERCIAL AGRI-ENTREPRENEUR (Hatchery & Bulk Buyer) ==================== -->
+    <div id="portal-biz" class="hidden space-y-6 animate-fade-up">
+      <section id="biz-tab-overview" class="btab-content space-y-6">
+        <div class="bg-white dark:bg-loam-900 border border-peach-300 dark:border-loam-700 p-6 rounded-2xl flex flex-wrap justify-between items-center gap-4 shadow-sm">
+          <div>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fff2e2] dark:bg-mint-300/15 text-amber-900 dark:text-mint-300 border border-amber-200 dark:border-mint-300/30">Agri-Entrepreneur • Hatchery &amp; Bulk Buyer</span>
+            <h2 class="text-xl sm:text-2xl font-black text-paddy-950 dark:text-white mt-1.5" data-i18n="bizGreeting">স্বাগতম, তারিকুল এগ্রো ও হ্যাচারি!</h2>
+            <p class="text-xs text-stone-500 dark:text-slate-300 mt-0.5" data-i18n="bizSub">বাণিজ্যিক হ্যাচারি (৬ পুকুর) • ১৮ একর খামার • সরাসরি পাইকারি ক্রেতা ও আড়তদার</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchBizTab('fleet')" class="px-4 py-2.5 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="bizTabFleet">হ্যাচারি IoT (৬ পুকুর)</button>
+            <button onclick="switchBizTab('procurement')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 dark:bg-loam-800 text-white dark:text-mint-300 text-xs font-extrabold transition" data-i18n="bizTabProcurement">পাইকারি সংগ্রহ</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-slate-400" data-i18n="bizKpi1Label">সক্রিয় হ্যাচারি পুকুর</div>
+            <div class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1" data-i18n="bizKpi1Val">৬টি (১টি সতর্কতা)</div>
+          </div>
+          <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-slate-400" data-i18n="bizKpi2Label">সক্রিয় ফসল চুক্তি</div>
+            <div id="biz-kpi-contracts" class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1">2</div>
+          </div>
+          <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-slate-400" data-i18n="bizKpi3Label">সংগ্রহযোগ্য ফসল</div>
+            <div id="biz-kpi-lots" class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1">3</div>
+          </div>
+          <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-slate-400" data-i18n="bizKpi4Label">হ্যাচারি ও পাইকারি আয়</div>
+            <div class="text-2xl font-black text-terracotta-600 dark:text-mint-300 mt-1">৳48,500</div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-2 text-xs shadow-sm">
+          <h3 class="text-sm font-black text-paddy-950 dark:text-mint-300">💼 KrishiMitra Sustainable B2B &amp; Commercial Flywheel</h3>
+          <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+            Smallholder farmers stay <strong>100% free</strong> (reserving verified inputs at local DAE shops via SMS pickup pass — zero extra dealer portal needed). Commercial Agri-Entrepreneurs pay <strong>৳1,500/pond/mo</strong> for automated hatchery IoT telemetry, Verified Bulk Buyers pay <strong>৳500/mo</strong> on KrishiBazar harvests, partner agro-shops pay a <strong>4% pack referral</strong>, and DAE/NGOs license regional analytics.
+          </p>
+        </div>
+      </section>
+
+      <section id="biz-tab-fleet" class="btab-content hidden space-y-5">
+        <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+          <h2 class="text-lg font-black text-paddy-950 dark:text-white" data-i18n="bizFleetTitle">বাণিজ্যিক হ্যাচারি IoT মনিটরিং</h2>
+          <p class="text-xs text-stone-500 dark:text-slate-400 mt-0.5" data-i18n="bizFleetSub"></p>
+        </div>
+        <div id="biz-fleet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <section id="biz-tab-procurement" class="btab-content hidden space-y-5">
+        <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+          <h2 class="text-lg font-black text-paddy-950 dark:text-white" data-i18n="bizProcureTitle">সরাসরি কৃষকের কাছ থেকে পাইকারি সংগ্রহ</h2>
+        </div>
+        <div id="biz-procurement-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <section id="biz-tab-contracts" class="btab-content hidden space-y-5">
+        <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+          <h2 class="text-lg font-black text-paddy-950 dark:text-white" data-i18n="bizContractsTitle">চলমান ফসল ও হ্যাচারি সরবরাহ চুক্তি</h2>
+        </div>
+        <div id="biz-contracts-list" class="space-y-3"></div>
+      </section>
+    </div>
+
+    <!-- ==================== PORTAL 3: LOCAL AGRI OFFICER (Stitch Style) ==================== -->
+    <div id="portal-officer" class="hidden space-y-6 animate-fade-up">
+      <section id="off-tab-overview" class="otab-content space-y-6">
+        <div class="bg-white dark:bg-loam-900 border border-peach-300 dark:border-loam-700 p-6 rounded-2xl flex flex-wrap justify-between items-center gap-4 shadow-sm">
+          <div>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#eef6fb] dark:bg-mint-300/15 text-cyan-900 dark:text-mint-300 border border-sky-200 dark:border-mint-300/30">Department of Agricultural Extension (DAE)</span>
+            <h2 class="text-xl sm:text-2xl font-black text-paddy-950 dark:text-white mt-1.5" data-i18n="offGreeting">স্বাগতম, কৃষিবিদ ফারহানা আক্তার (UAO)</h2>
+            <p class="text-xs text-stone-500 dark:text-slate-300 mt-0.5" data-i18n="offSub">ময়মনসিংহ সদর উপজেলা • আওতাধীন নিবন্ধিত কৃষক: ১,২৪০ জন • ৬টি ইউনিয়ন</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchOfficerTab('farmers')" class="px-4 py-2.5 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="offTabFarmers">কৃষক তালিকা ও একক কেস</button>
+            <button onclick="switchOfficerTab('broadcast')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 dark:bg-loam-800 text-white dark:text-mint-300 text-xs font-extrabold transition" data-i18n="offTabBroadcast">সতর্কবার্তা পাঠান</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-slate-400" data-i18n="offKpi1Label">নিবন্ধিত কৃষক</div>
+            <div class="text-2xl font-black text-paddy-950 dark:text-mint-300 mt-1">1,240</div>
+          </div>
+          <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-slate-400" data-i18n="offKpi2Label">নতুন রোগের কেস (আজ)</div>
+            <div id="off-kpi-cases" class="text-2xl font-black text-rose-700 dark:text-rose-400 mt-1">49</div>
+          </div>
+          <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-slate-400" data-i18n="offKpi3Label">ঝুঁকিপূর্ণ মাছের পুকুর</div>
+            <div class="text-2xl font-black text-amber-700 dark:text-amber-300 mt-1">9</div>
+          </div>
+          <div class="bg-white dark:bg-loam-900 p-4 rounded-2xl border border-peach-300 dark:border-loam-700 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-slate-400" data-i18n="offKpi4Label">মাঠ পরামর্শ অনুমোদিত</div>
+            <div id="off-kpi-approved" class="text-2xl font-black text-paddy-900 dark:text-mint-300 mt-1">3</div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-4 shadow-sm">
+          <h3 class="text-sm font-black text-paddy-950 dark:text-white" data-i18n="offHeatmapTitle">ইউনিয়নভিত্তিক রোগ ও পুকুর ঝুঁকি হিটম্যাপ (ময়মনসিংহ সদর)</h3>
+          <div id="off-union-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <section id="off-tab-farmers" class="otab-content hidden space-y-5">
+        <div class="bg-white dark:bg-loam-900 p-5 rounded-2xl border border-peach-300 dark:border-loam-700 flex flex-wrap justify-between items-center gap-3 shadow-sm">
+          <h2 class="text-lg font-black text-paddy-950 dark:text-white" data-i18n="offFarmersTitle">এলাকার সকল ও একক কৃষকের প্রোফাইল ও কেস পর্যবেক্ষণ</h2>
+          <input id="off-search" type="text" oninput="renderOfficerFarmers()" data-i18n-placeholder="offSearchPlaceholder" placeholder="কৃষকের নাম, ফসল বা গ্রাম খুঁজুন..." class="w-full sm:w-72 text-xs p-2.5 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">
+        </div>
+        <div id="off-farmers-list" class="space-y-3"></div>
+      </section>
+
+      <section id="off-tab-broadcast" class="otab-content hidden space-y-5">
+        <form onsubmit="handleOfficerBroadcast(event)" class="bg-white dark:bg-loam-900 p-6 rounded-2xl border border-peach-300 dark:border-loam-700 space-y-4 max-w-2xl shadow-sm">
+          <h2 class="text-lg font-black text-paddy-950 dark:text-white" data-i18n="offBroadcastTitle">সকল কৃষকের কাছে জরুরি আবহাওয়া/রোগ সতর্কবার্তা পাঠান</h2>
+          <textarea id="off-broadcast-input" rows="3" required class="w-full text-xs p-3 rounded-xl border border-peach-300 dark:border-loam-700 bg-peach-50 dark:bg-loam-800">বোয়েরা ও চর নিলক্ষীয়া ইউনিয়নে ব্লাস্টের প্রকোপ বেড়েছে—বৃষ্টি শেষে অনুমোদিত মাত্রায় ট্রাইসাইক্লাজোল স্প্রে করুন ও ইউরিয়া বন্ধ রাখুন।</textarea>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="offBroadcastBtn">সতর্কবার্তা প্রকাশ করুন (লাইভ ব্যানার আপডেট হবে)</button>
+        </form>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION (Farmer Role) -->
+  <nav id="mobile-farmer-nav" class="hidden md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-loam-900/95 backdrop-blur-md border-t border-peach-300 dark:border-loam-700 z-40 px-1 py-1.5 grid grid-cols-6 gap-1 text-[10px] font-bold">
+    <button onclick="switchFarmerTab('dashboard')" id="mbtn-dashboard" class="mtab-btn flex flex-col items-center py-1 rounded-lg text-paddy-900 dark:text-mint-300"><i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i><span data-i18n="mTabDashboard">ড্যাশবোর্ড</span></button>
+    <button onclick="switchFarmerTab('crop')" id="mbtn-crop" class="mtab-btn flex flex-col items-center py-1 rounded-lg text-stone-500 dark:text-slate-400"><i data-lucide="scan" class="w-4 h-4 mb-0.5"></i><span data-i18n="mTabCrop">ফসল</span></button>
+    <button onclick="switchFarmerTab('soil')" id="mbtn-soil" class="mtab-btn flex flex-col items-center py-1 rounded-lg text-stone-500 dark:text-slate-400"><i data-lucide="flask-conical" class="w-4 h-4 mb-0.5"></i><span data-i18n="mTabSoil">মাটি</span></button>
+    <button onclick="switchFarmerTab('pond')" id="mbtn-pond" class="mtab-btn flex flex-col items-center py-1 rounded-lg text-stone-500 dark:text-slate-400"><i data-lucide="waves" class="w-4 h-4 mb-0.5"></i><span data-i18n="mTabPond">পুকুর</span></button>
+    <button onclick="switchFarmerTab('market')" id="mbtn-market" class="mtab-btn flex flex-col items-center py-1 rounded-lg text-stone-500 dark:text-slate-400"><i data-lucide="store" class="w-4 h-4 mb-0.5"></i><span data-i18n="mTabMarket">বাজার</span></button>
+    <button onclick="switchFarmerTab('bot')" id="mbtn-bot" class="mtab-btn flex flex-col items-center py-1 rounded-lg text-stone-500 dark:text-slate-400"><i data-lucide="bot" class="w-4 h-4 mb-0.5"></i><span data-i18n="mTabBot">কৃষিবট</span></button>
+  </nav>
+
+  <!-- FOOTER (Stitch Editorial Footer) -->
+  <footer class="bg-peach-100 dark:bg-loam-900 border-t border-peach-300 dark:border-loam-700 py-5 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-stone-600 dark:text-slate-400">
+      <div class="flex flex-wrap items-center gap-2">
+        <strong class="text-paddy-950 dark:text-white" data-i18n="footerLeft">কৃষিমিত্র (KrishiMitra) • Govt. DAE ও Aethermind 2026 প্রোটোটাইপ • MIT লাইসেন্স</strong>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-xl bg-white dark:bg-loam-800 border border-peach-300 dark:border-loam-700 font-bold text-stone-700 dark:text-mint-300" data-i18n="footerRight">হেল্পলাইন: ১৬১২৩ (টোল-ফ্রি)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONTACT BUYER / FARMER MODAL -->
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-loam-900 border border-peach-300 dark:border-loam-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl animate-fade-up">
+      <div class="flex justify-between items-center">
+        <span id="modal-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-emerald-950/10 dark:bg-mint-300/15 text-paddy-900 dark:text-mint-300"></span>
+        <button onclick="closeContactModal()" class="text-stone-400 hover:text-stone-600 dark:hover:text-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div>
+        <h4 id="modal-title" class="text-base font-black"></h4>
+        <p id="modal-seller" class="text-xs text-stone-500 dark:text-slate-400 mt-0.5"></p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-300 dark:border-loam-700 space-y-1 text-xs">
+        <div class="font-bold text-paddy-900 dark:text-mint-300" id="modal-phone"></div>
+        <div class="text-stone-700 dark:text-teal-200 font-medium" id="modal-savings"></div>
+      </div>
+      <button onclick="closeContactModal()" class="w-full py-2.5 rounded-xl bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold" data-i18n="modalClose">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <!-- OFFICER INDIVIDUAL FARMER INSPECTION MODAL -->
+  <div id="officer-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-loam-900 border border-peach-300 dark:border-loam-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl animate-fade-up">
+      <div class="flex justify-between items-center">
+        <span id="off-modal-id" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-peach-100 dark:bg-loam-800"></span>
+        <button onclick="closeOfficerModal()" class="text-stone-400 hover:text-stone-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div>
+        <h4 id="off-modal-name" class="text-lg font-black text-paddy-950 dark:text-white"></h4>
+        <p id="off-modal-meta" class="text-xs text-stone-500 dark:text-slate-400"></p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-300 dark:border-loam-700 text-xs space-y-1.5">
+        <div id="off-modal-issue" class="font-bold text-rose-700 dark:text-mint-300"></div>
+        <div id="off-modal-ph" class="text-stone-600 dark:text-slate-300"></div>
+        <div id="off-modal-note" class="text-stone-600 dark:text-slate-300"></div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="approveCurrentOfficerCase()" class="flex-1 py-2.5 rounded-xl bg-paddy-900 hover:bg-paddy-800 dark:bg-mint-300 dark:hover:bg-teal-200 text-white dark:text-mint-950 text-xs font-extrabold transition" data-i18n="offApproveBtn">পরামর্শ অনুমোদন ও পাঠান</button>
+        <button onclick="closeOfficerModal()" class="px-4 py-2.5 rounded-xl border border-peach-300 dark:border-loam-700 text-xs font-bold" data-i18n="modalClose">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUDGE / ARCHITECTURE SPEC MODAL -->
+  <div id="judge-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-loam-900 border border-peach-300 dark:border-loam-700 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl animate-fade-up max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-peach-200 dark:border-loam-700 pb-3">
+        <h4 class="text-base font-black text-paddy-950 dark:text-mint-300">⚙️ KrishiMitra Architecture &amp; Round 1 Spec (For Judges)</h4>
+        <button onclick="closeJudgeModal()" class="text-stone-400 hover:text-stone-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="text-xs space-y-3 text-stone-700 dark:text-slate-300 leading-relaxed">
+        <p><strong>Round 1 Compliance (Section 3.2 &amp; 5.3):</strong> This deployed build is strictly a static frontend UI prototype with zero backend, database, or live ML/API calls. Modular backend &amp; ML services plug in cleanly during the Dec 11–20 build phase.</p>
+        <div class="p-3 rounded-xl bg-peach-50 dark:bg-loam-800 border border-peach-200 dark:border-loam-700 space-y-1">
+          <div><strong>• Crop Triage (Round 3):</strong> 25-class FastAPI CNN + OpenCV GrabCut with 3-tier certainty calibration (&lt;50% escalated to UAO Officer queue).</div>
+          <div><strong>• Soil Hybrid Engine:</strong> Soil visual profile + ISRIC SoilGrids GPS lookup + Open-Meteo moisture + BARC FRG IPNS (farmers reserve packs at DAE shops via SMS pass).</div>
+          <div><strong>• Pond Two-Tier Reality:</strong> Free Smallholder Tier uses Open-Meteo cloud/temp + colorimetric strip DO crash modeling; Commercial Hatchery Pro Tier (৳1,500/pond/mo) connects continuous DO/NH3 IoT probes.</div>
+          <div><strong>• 3-Role Sustainable Model:</strong> Farmer (৳0) • Commercial Agri-Entrepreneur (৳1,500/pond IoT + ৳500/mo Bulk Buyer Pro) • DAE Officer SaaS + 4% Verified Shop SMS Pack Margin.</div>
+        </div>
+      </div>
+      <button onclick="closeJudgeModal()" class="w-full py-2.5 rounded-xl bg-paddy-900 dark:bg-mint-300 text-white dark:text-mint-950 text-xs font-extrabold" data-i18n="modalClose">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 bg-paddy-950 dark:bg-mint-300 text-white dark:text-mint-950 px-4 py-2.5 rounded-xl shadow-lg text-xs font-extrabold flex items-center gap-2 animate-fade-up">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api-adapter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
